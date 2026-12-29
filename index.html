@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO & GEO-аудит mkr-tech.ru — Интерактивный отчёт и план внедрения</title>
+<meta name="description" content="Полный глубокий SEO- и GEO-аудит сайта mkr-tech.ru (29 страниц sitemap, 43 URL SEOmator, живые замеры Playwright CWV, Fix Kit и план внедрения).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-canvas: #F6F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EEF2F6;
+  --bg-code: #0F172A;
+  --ink-code: #E2E8F0;
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+  --border: #D8E1EB;
+  --border-strong: #B8C7D9;
+  --accent: #0B5FFF;
+  --accent-ink: #0848C7;
+  --accent-soft: #EAF1FF;
+  --accent-bd: #B6D0FF;
+  --crit: #B91C1C;
+  --crit-bg: #FEF2F2;
+  --crit-bd: #FECACA;
+  --high: #B45309;
+  --high-bg: #FFFBEB;
+  --high-bd: #FDE68A;
+  --med: #1D4ED8;
+  --med-bg: #EFF6FF;
+  --med-bd: #BFDBFE;
+  --low: #475569;
+  --low-bg: #F1F5F9;
+  --low-bd: #CBD5E1;
+  --good: #15803D;
+  --good-bg: #F0FDF4;
+  --good-bd: #BBF7D0;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --sidebar-w: 256px;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0B111A;
+  --bg-surface: #121B28;
+  --bg-subtle: #182334;
+  --bg-code: #080D14;
+  --ink-code: #E2E8F0;
+  --ink-primary: #EDF2F8;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --border: #243247;
+  --border-strong: #334763;
+  --accent: #4D8EFF;
+  --accent-ink: #7FB0FF;
+  --accent-soft: #132542;
+  --accent-bd: #25487F;
+  --crit: #FCA5A5;
+  --crit-bg: #2D1216;
+  --crit-bd: #6E212A;
+  --high: #FCD34D;
+  --high-bg: #2C210D;
+  --high-bd: #6E4F12;
+  --med: #93C5FD;
+  --med-bg: #11223E;
+  --med-bd: #24477C;
+  --low: #CBD5E1;
+  --low-bg: #1A2535;
+  --low-bd: #33455E;
+  --good: #86EFAC;
+  --good-bg: #0D291A;
+  --good-bd: #1C5B38;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select { font-family: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Layout Shell */
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 30;
+}
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 6px;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .brand-mark { color: #061326; }
+.brand-title { font-weight: 800; font-size: 15px; line-height: 1.2; }
+.brand-sub { font-size: 12px; color: var(--ink-muted); font-family: var(--font-mono); }
+
+.nav-group-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 0 10px 4px;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  min-height: 38px;
+}
+.nav-link:hover { background: var(--bg-subtle); color: var(--ink-primary); text-decoration: none; }
+.nav-link.active { background: var(--accent-soft); color: var(--accent-ink); }
+.nav-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+.nav-link.active .nav-pill { background: var(--accent); color: #FFFFFF; }
+[data-theme="dark"] .nav-link.active .nav-pill { color: #061326; }
+
+.side-ext {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.side-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+.side-btn:hover { border-color: var(--accent); text-decoration: none; }
+
+/* Topbar & Main */
+.main-col { min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.menu-btn {
+  display: none;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  cursor: pointer;
+}
+.top-meta {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-meta strong { color: var(--ink-primary); }
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--bg-subtle); text-decoration: none; }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn-primary:hover { filter: brightness(0.94); background: var(--accent); }
+[data-theme="dark"] .btn-primary { color: #061326; }
+
+.content {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 28px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Panels & Typography */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  min-width: 0;
+  max-width: 100%;
+}
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.sec-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  max-width: 72ch;
+}
+
+/* Hero Summary */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+  gap: 24px;
+  align-items: start;
+}
+.hero-h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.hero-lead {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+.fact-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-primary);
+}
+.chip code { font-family: var(--font-mono); font-size: 12px; }
+
+.callout {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent-bd);
+  background: var(--accent-soft);
+  font-size: 13.8px;
+  color: var(--ink-primary);
+  line-height: 1.55;
+}
+.callout-warn {
+  border-color: var(--high-bd);
+  background: var(--high-bg);
+}
+.callout-crit {
+  border-color: var(--crit-bd);
+  background: var(--crit-bg);
+}
+.callout strong { font-weight: 700; }
+
+/* Score Stack */
+.score-stack { display: flex; flex-direction: column; gap: 12px; }
+.score-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.gauge-wrap { position: relative; width: 88px; height: 88px; flex-shrink: 0; }
+.gauge-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.gauge-val { font-size: 22px; font-weight: 800; line-height: 1; }
+.gauge-max { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+.score-subrow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.score-mini {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+.score-mini-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.score-mini-lbl { font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; line-height: 1.3; }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.b-critical { background: var(--crit-bg); color: var(--crit); border-color: var(--crit-bd); }
+.b-high { background: var(--high-bg); color: var(--high); border-color: var(--high-bd); }
+.b-medium { background: var(--med-bg); color: var(--med); border-color: var(--med-bd); }
+.b-low { background: var(--low-bg); color: var(--low); border-color: var(--low-bd); }
+.b-good { background: var(--good-bg); color: var(--good); border-color: var(--good-bd); }
+
+/* Category Bars */
+.cat-bars { display: flex; flex-direction: column; gap: 12px; }
+.cat-row {
+  display: grid;
+  grid-template-columns: 240px minmax(120px, 1fr) 70px;
+  gap: 14px;
+  align-items: center;
+}
+.cat-name { font-size: 14px; font-weight: 700; }
+.cat-weight { font-size: 12px; color: var(--ink-muted); font-weight: 500; }
+.bar-track {
+  height: 11px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.bar-fill { height: 100%; border-radius: 99px; }
+.cat-score {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+}
+.cat-note {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-top: -6px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
+/* Tabs & Filters */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .tab-btn.active { color: #061326; }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.search-input {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 13.5px;
+  min-width: 220px;
+  flex: 1 1 220px;
+}
+
+/* Findings Cards */
+.finding-list { display: flex; flex-direction: column; gap: 12px; }
+.finding-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+.finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+.finding-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.finding-title { font-size: 15px; font-weight: 700; flex: 1 1 280px; line-height: 1.35; }
+.finding-scope {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.finding-body {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.f-col h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.f-col p { margin: 0; font-size: 13.8px; color: var(--ink-secondary); line-height: 1.55; }
+.f-col-full { grid-column: 1 / -1; }
+.f-mono { font-family: var(--font-mono); font-size: 12.5px; }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--bg-subtle);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.url-cell { font-family: var(--font-mono); font-size: 12.5px; min-width: 210px; max-width: 270px; overflow-wrap: anywhere; word-break: normal; }
+
+/* CWV Grid */
+.cwv-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.metric-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  background: var(--bg-subtle);
+}
+.metric-lbl { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 800;
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+.metric-hint { font-size: 12px; color: var(--ink-secondary); line-height: 1.4; }
+
+/* Code / Fix Kit */
+.code-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.code-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+.code-meta { font-size: 13px; color: var(--ink-secondary); }
+.code-meta strong { color: var(--ink-primary); font-family: var(--font-mono); font-size: 12.5px; }
+.code-pre {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg-code);
+  color: var(--ink-code);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-height: 460px;
+  white-space: pre;
+}
+
+/* Checklist */
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+.progress-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--good);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+.chk-list { display: flex; flex-direction: column; gap: 8px; }
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  cursor: pointer;
+}
+.chk-item input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.chk-item.done { opacity: 0.72; background: var(--bg-subtle); }
+.chk-item.done .chk-text { text-decoration: line-through; }
+.chk-text { font-size: 14px; font-weight: 600; color: var(--ink-primary); }
+.chk-meta { font-size: 12px; color: var(--ink-muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Decisions Builder */
+.dec-grid { display: flex; flex-direction: column; gap: 14px; }
+.dec-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background: var(--bg-surface);
+}
+.dec-title { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+.dec-ctx { font-size: 13.5px; color: var(--ink-secondary); margin: 0 0 12px; }
+.dec-opts { display: flex; flex-direction: column; gap: 6px; }
+.dec-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13.5px;
+}
+.dec-opt.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.dec-opt input { margin-top: 3px; accent-color: var(--accent); }
+
+/* Two-col helper */
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-primary);
+  color: var(--bg-surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 60;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  z-index: 25;
+}
+.overlay.open { display: block; }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    width: 264px;
+    transition: left 0.2s ease;
+  }
+  .sidebar.open { left: 0; }
+  .menu-btn { display: inline-grid; place-items: center; }
+  .hero-grid, .finding-body, .two-col { grid-template-columns: minmax(0, 1fr); }
+  .cwv-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-row { grid-template-columns: minmax(0, 1fr) 64px; }
+  .cat-row .bar-track { grid-column: 1 / -1; order: 3; }
+}
+
+@media (max-width: 560px) {
+  .topbar { padding: 10px 12px; }
+  .content { padding: 16px 12px 48px; gap: 18px; }
+  .panel { padding: 16px; border-radius: var(--radius-md); }
+  .hero-h1 { font-size: 22px; }
+  .sec-title { font-size: 18px; }
+  .score-subrow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cwv-summary-grid { grid-template-columns: minmax(0, 1fr); }
+  .mobile-hide { display: none !important; }
+  .search-input { min-width: 0; width: 100%; }
+}
+
+@media print {
+  .sidebar, .topbar, .overlay, .toast, .tabs, .filter-bar { display: none !important; }
+  .shell { display: block; }
+  .content { max-width: none; padding: 0; }
+  .panel { break-inside: avoid; border: 1px solid #CBD5E1; margin-bottom: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация по отчёту">
+    <div class="brand-box">
+      <div class="brand-mark">MKR</div>
+      <div>
+        <div class="brand-title">mkr-tech.ru</div>
+        <div class="brand-sub">SEO &amp; GEO · 29.12.2026</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-label">Разделы отчёта</div>
+      <ul class="nav-list">
+        <li><a class="nav-link active" href="#overview"><span>Сводка и оценки</span><span class="nav-pill">78.3</span></a></li>
+        <li><a class="nav-link" href="#findings"><span>Все находки</span><span class="nav-pill">15</span></a></li>
+        <li><a class="nav-link" href="#cwv"><span>Скорость и CWV</span><span class="nav-pill">5×2</span></a></li>
+        <li><a class="nav-link" href="#pages"><span>Все 29 страниц</span><span class="nav-pill">29</span></a></li>
+        <li><a class="nav-link" href="#tech"><span>Техника, .ZTK и медиа</span><span class="nav-pill">43</span></a></li>
+        <li><a class="nav-link" href="#geo"><span>GEO и ИИ-поиск</span><span class="nav-pill">4/6</span></a></li>
+        <li><a class="nav-link" href="#fixkit"><span>Готовый Fix Kit</span><span class="nav-pill">6</span></a></li>
+        <li><a class="nav-link" href="#plan"><span>План внедрения</span><span class="nav-pill" id="navPlanCount">0/13</span></a></li>
+        <li><a class="nav-link" href="#decisions"><span>Решения владельца</span><span class="nav-pill">5</span></a></li>
+      </ul>
+    </div>
+
+    <div class="side-ext">
+      <a class="side-btn" href="seomator-report.html" target="_blank" rel="noopener">Открыть SEOmator HTML</a>
+      <a class="side-btn" href="https://mkr-tech.ru/" target="_blank" rel="noopener">Открыть mkr-tech.ru</a>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню">☰</button>
+        <div class="top-meta"><strong>mkr-tech.ru</strong> — Глубокий SEO &amp; GEO аудит</div>
+      </div>
+      <div class="topbar-right">
+        <a class="btn mobile-hide" href="seomator-report.html" target="_blank" rel="noopener">SEOmator HTML</a>
+        <button class="btn mobile-hide" id="printBtn" type="button">Печать / PDF</button>
+        <button class="btn" id="themeBtn" type="button" aria-label="Переключить тему">Тёмная тема</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 1. OVERVIEW -->
+      <section class="panel" id="overview">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-h1">Инженерный SEO- и GEO-аудит <span style="white-space:nowrap">mkr-tech.ru</span></h1>
+            <p class="hero-lead">
+              У сайта сильная техническая и экспертная база: 0 дублей мета-тегов на всех 29 страницах, чистый SSR, 0 ошибок консоли, 0 горизонтального скролла на мобильных и зрелый <code>/llms.txt</code> (11.8 КБ). Главные точки роста — точечные: закрыть 11 бинарных прошивок <code>.ZTK</code> от индексации, починить <code>robots.txt</code> (RFC 9309) и <code>Product</code> JSON-LD, добавить контент с MKR Drive на главную и разгрузить 516 КБ / 4 734 DOM на странице инструкции.
+            </p>
+            <div class="fact-strip">
+              <span class="chip">Стек: <code>WordPress + OpenResty</code></span>
+              <span class="chip">Sitemap: <code>29/29 HTTP 200</code></span>
+              <span class="chip">SEOmator обход: <code>43 URL (32 HTML + 11 .ZTK)</code></span>
+              <span class="chip">Agent-UX: <code>100 / 100</code></span>
+              <span class="chip">GEO-цитирование: <code>4 / 6</code></span>
+            </div>
+            <div class="callout callout-crit">
+              <strong>Главное техническое открытие аудита:</strong> 11 бинарных файлов прошивок осциллографов (<code>MKR-MK-O2-FW-*.ZTK</code> и <code>MK-O1</code>, по 685 КБ – 1.2 МБ) отдаются сервером вообще <strong>без заголовка Content-Type и X-Robots-Tag: noindex</strong>. Краулеры скачивают ~8 МБ прошивок и пытаются парсить их как HTML-страницы — это вызвало <strong>33 из 50 критических ошибок</strong> в полном обходе SEOmator. Фикс занимает 4 строки в OpenResty.
+            </div>
+          </div>
+
+          <div class="score-stack">
+            <div class="score-hero">
+              <div class="gauge-wrap" aria-label="Общая оценка 78.3 из 100">
+                <svg viewBox="0 0 100 100" width="88" height="88">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--border)" stroke-width="9"></circle>
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent)" stroke-width="9"
+                    stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="57.3"
+                    transform="rotate(-90 50 50)"></circle>
+                </svg>
+                <div class="gauge-num">
+                  <span class="gauge-val">78.3</span>
+                  <span class="gauge-max">из 100</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-weight:800;font-size:15px;">Claude SEO Health Score</div>
+                <div style="font-size:13px;color:var(--ink-secondary);margin-top:3px;">
+                  Взвешенная оценка по 7 категориям. После фаз 1–3 прогнозируемый выход в зону <strong>93–96 / 100</strong>.
+                </div>
+              </div>
+            </div>
+
+            <div class="score-subrow">
+              <div class="score-mini">
+                <div class="score-mini-val">89 <span style="font-size:13px;color:var(--ink-muted)">B</span></div>
+                <div class="score-mini-lbl">SEOmator 43 URL (с 11 .ZTK)</div>
+              </div>
+              <div class="score-mini">
+                <div class="score-mini-val">90 <span style="font-size:13px;color:var(--good)">A</span></div>
+                <div class="score-mini-lbl">SEOmator 15 HTML-страниц</div>
+              </div>
+              <div class="score-mini">
+                <div class="score-mini-val">93 <span style="font-size:13px;color:var(--good)">A</span></div>
+                <div class="score-mini-lbl">SEOmator Mobile (главная)</div>
+              </div>
+            </div>
+
+            <div class="callout" style="font-size:12.8px;">
+              <strong>Честность замеров:</strong> все цифры получены напрямую с живого сайта 29.12.2026. Полевой <code>INP</code> (CrUX), клики GSC и частотности запросов не подключены и помечены как неизмеряемые.
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px;">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" type="button" data-score-tab="claude">7 категорий Claude SEO (вес 100%)</button>
+            <button class="tab-btn" type="button" data-score-tab="seomator">Все 20 категорий SEOmator (43 URL)</button>
+          </div>
+          <div id="scoreViewClaude" class="cat-bars"></div>
+          <div id="scoreViewSeomator" style="display:none;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Категория SEOmator</th>
+                    <th class="num">43 URL</th>
+                    <th class="num">15 HTML</th>
+                    <th class="num">Mobile</th>
+                    <th class="num">Fail / Warn</th>
+                    <th>Ключевая причина оценки</th>
+                  </tr>
+                </thead>
+                <tbody id="seomatorCatsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FINDINGS -->
+      <section class="panel" id="findings">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Все 15 подтверждённых находок аудита</h2>
+            <p class="sec-sub">Каждая проблема переведена на понятный язык бизнеса и дополнена первичными фактами, готовым решением и способом проверки.</p>
+          </div>
+          <div id="findingCountBadge" class="badge b-medium">Показано: 15 из 15</div>
+        </div>
+
+        <div class="filter-bar">
+          <button class="tab-btn active" type="button" data-sev="all">Все (15)</button>
+          <button class="tab-btn" type="button" data-sev="critical">Критично (4)</button>
+          <button class="tab-btn" type="button" data-sev="high">Высокий (8)</button>
+          <button class="tab-btn" type="button" data-sev="medium">Средний (2)</button>
+          <button class="tab-btn" type="button" data-sev="low">Низкий (1)</button>
+          <input class="search-input" id="findingSearch" type="search" placeholder="Поиск по находкам (например: ZTK, MK-M7, robots, LCP)...">
+        </div>
+
+        <div class="finding-list" id="findingList"></div>
+      </section>
+
+      <!-- 3. CWV & SPEED -->
+      <section class="panel" id="cwv">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Скорость загрузки и Core Web Vitals (Playwright Chromium)</h2>
+            <p class="sec-sub">Живые лабораторные замеры 5 ключевых шаблонов на desktop (1440×900) и mobile (390×844). Подтверждено 0 ошибок консоли и 0 горизонтального скролла на всех 10 прогонах.</p>
+          </div>
+        </div>
+
+        <div class="cwv-summary-grid">
+          <div class="metric-box">
+            <div class="metric-lbl">TTFB (ответ сервера)</div>
+            <div class="metric-val" style="color:var(--good)">114–249 мс</div>
+            <div class="metric-hint">Отлично (норма &lt; 800 мс) на всех 5 шаблонах.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">CLS (сдвиг макета)</div>
+            <div class="metric-val" style="color:var(--good)">0.0000</div>
+            <div class="metric-hint">Макс. 0.0003 (норма ≤ 0.1). Но 223 фото без width/height — риск на медленных сетях.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Холодный LCP (главная)</div>
+            <div class="metric-val" style="color:var(--high)">3.50 сек</div>
+            <div class="metric-hint">Desktop cold: FCP 3.40s / LCP 3.50s (&gt;2.5s). Mobile warm: 0.47s.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Полевой INP (CrUX)</div>
+            <div class="metric-val" style="color:var(--ink-muted)">Не измерен</div>
+            <div class="metric-hint">Требует данных реальных пользователей (CrUX/GSC). Риск: 4 734 DOM на инструкции.</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Шаблон</th>
+                <th>Устройство</th>
+                <th class="num">TTFB</th>
+                <th class="num">FCP</th>
+                <th class="num">LCP</th>
+                <th class="num">CLS</th>
+                <th class="num">DOM</th>
+                <th class="num">Запросы / Вес</th>
+                <th>LCP-элемент и узкое место</th>
+              </tr>
+            </thead>
+            <tbody id="cwvTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. ALL 29 PAGES -->
+      <section class="panel" id="pages">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Полная карта всех 29 страниц из wp-sitemap.xml</h2>
+            <p class="sec-sub">100% охват индексируемых страниц сайта (19 страниц + 10 статей). Все 29 отдают HTTP 200, 0 дублей Title/Description/H1, 100% корректных canonical.</p>
+          </div>
+          <div id="pagesCountBadge" class="badge b-good">29 / 29 HTTP 200</div>
+        </div>
+
+        <div class="filter-bar">
+          <button class="tab-btn active" type="button" data-page-filter="all">Все (29)</button>
+          <button class="tab-btn" type="button" data-page-filter="page">Страницы (19)</button>
+          <button class="tab-btn" type="button" data-page-filter="post">Статьи (10)</button>
+          <button class="tab-btn" type="button" data-page-filter="issues">С проблемами мета/alt/DOM</button>
+          <input class="search-input" id="pageSearch" type="search" placeholder="Фильтр по URL или заголовку (например: mk-m6, fwd, fluke)...">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>URL</th>
+                <th>Тип</th>
+                <th class="num">Слов</th>
+                <th class="num">HTML КБ</th>
+                <th class="num">Title</th>
+                <th class="num">Desc</th>
+                <th class="num">H2</th>
+                <th class="num">Фото (без alt / dim)</th>
+                <th class="num">Вход. ссыл.</th>
+                <th>Schema JSON-LD</th>
+              </tr>
+            </thead>
+            <tbody id="pagesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. TECH, SECURITY & MEDIA -->
+      <section class="panel" id="tech">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Технический фундамент: .ZTK, безопасность OpenResty, медиа и ложные тревоги</h2>
+            <p class="sec-sub">Точный разбор серверных заголовков, индексации бинарников, 353 изображений, 34 видео и проверка ложных срабатываний сканеров.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 style="margin:0 0 10px;font-size:15.5px;">Сравнение заголовков OpenResty: .ZTK vs .APK</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Параметр</th><th>Прошивка .ZTK (11 шт.)</th><th>Приложение .APK</th></tr></thead>
+                <tbody>
+                  <tr><td>Статус и вес</td><td>200 OK · 685 КБ – 1.2 МБ</td><td>200 OK · 11.7 МБ</td></tr>
+                  <tr><td><code>Content-Type</code></td><td><span class="badge b-critical">ОТСУТСТВУЕТ</span></td><td><span class="badge b-good">vnd.android.package-archive</span></td></tr>
+                  <tr><td><code>Content-Disposition</code></td><td><span class="badge b-high">Нет (не attachment)</span></td><td>Нет</td></tr>
+                  <tr><td><code>X-Robots-Tag</code></td><td><span class="badge b-critical">Нет (индексируется!)</span></td><td>Нет (но ссылки nofollow)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 10px;font-size:15.5px;">Безопасность, TLS и PHP Advisory</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Проверка</th><th>Статус</th><th>Факт</th></tr></thead>
+                <tbody>
+                  <tr><td>TLS / Сертификат</td><td><span class="badge b-good">OK</span></td><td>TLSv1.3, Let's Encrypt (mkr-tech.ru + www, 67 дн.)</td></tr>
+                  <tr><td>Cookies на главной</td><td><span class="badge b-good">OK</span></td><td>0 cookies без согласия пользователя</td></tr>
+                  <tr><td><code>Content-Security-Policy</code></td><td><span class="badge b-critical">Слабый</span></td><td>Нет default-src, script-src и object-src</td></tr>
+                  <tr><td><code>HSTS / COOP</code></td><td><span class="badge b-high">Дополнить</span></td><td>HSTS без includeSubDomains; нет COOP</td></tr>
+                  <tr><td>PHP CVE-2026-109618/19</td><td><span class="badge b-medium">Проверить</span></td><td>Стек WordPress/PHP — сверить <code>php -v</code> по SSH</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warn" style="margin-top:16px;">
+          <strong>Что мы проверили вручную и исключили из «ошибок сайта» (без ложных тревог):</strong><br>
+          1) Ссылки <code>youtube.com/@MKR.technic</code> и <code>t.me/MKR_tg</code> не прошли DNS/таймаут в SEOmator из-за локальной сети аудита — сами ссылки рабочие.<br>
+          2) Статическое правило SEOmator <code>mobile-horizontal-scroll</code> в живом Chromium 390px не подтвердилось (<code>ovfX=False</code> на всех 5 шаблонах).<br>
+          3) 8 внутренних ссылок <code>rel="nofollow"</code> ведут только на скачивание <code>.apk</code> (корректно).<br>
+          4) Раздел <code>/o-kompanii/</code> реально присутствует в шапке и футере главной (SEOmator искал английский <code>/about</code>).
+        </div>
+      </section>
+
+      <!-- 6. GEO & OFFSITE -->
+      <section class="panel" id="geo">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">GEO / Готовность к ИИ-поиску и внешние профили бренда</h2>
+            <p class="sec-sub">6-запросный Search &amp; Entity Grounding Check (29.12.2026, WebSearch Proxy) + аудит <code>/llms.txt</code> и 8 внешних площадок MKR.</p>
+          </div>
+          <div class="badge b-good">Бренд: 4/4 · Категории: 0/2</div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Запрос</th>
+                <th>Тип</th>
+                <th>MKR найден?</th>
+                <th>Цитирован mkr-tech.ru?</th>
+                <th>Источники и вывод</th>
+              </tr>
+            </thead>
+            <tbody id="geoQueriesBody"></tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 style="margin:0 0 10px;font-size:15.5px;">Доступ ИИ-краулеров в robots.txt</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Бот</th><th>Роль</th><th>Текущий статус</th></tr></thead>
+                <tbody id="crawlersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 10px;font-size:15.5px;">Консистентность сущности бренда (Off-site)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Площадка</th><th>Совпадение</th><th>Заметка</th></tr></thead>
+                <tbody id="offsiteBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FIX KIT -->
+      <section class="panel" id="fixkit">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Готовый Fix Kit — скопировать или скачать в 1 клик</h2>
+            <p class="sec-sub">Все конфиги, JSON-LD, тексты и CSV-таблицы собраны строго на проверенных фактах с сайта mkr-tech.ru. Ничего в коде сайта не менялось без вашего подтверждения.</p>
+          </div>
+        </div>
+
+        <div class="tabs" id="fixTabs" role="tablist"></div>
+        <div class="code-box">
+          <div class="code-bar">
+            <div class="code-meta">
+              <strong id="fixFileName"></strong> · <span id="fixTarget"></span><br>
+              <span id="fixImpact" style="font-size:12px;color:var(--ink-muted)"></span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="copyFixBtn" type="button">Копировать код</button>
+              <button class="btn" id="dlFixBtn" type="button">Скачать файл</button>
+            </div>
+          </div>
+          <pre class="code-pre" id="fixCode"></pre>
+        </div>
+      </section>
+
+      <!-- 8. ACTION PLAN -->
+      <section class="panel" id="plan">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Интерактивный план внедрения по фазам (сохраняется в браузере)</h2>
+            <p class="sec-sub">Отмечайте выполненные задачи — прогресс сохраняется автоматически в localStorage. Контрольный речек запланирован на 28.01.2027.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="copyPlanBtn" type="button">Скопировать статус задач</button>
+            <button class="btn" id="resetPlanBtn" type="button">Сбросить</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <strong id="planPct" style="font-family:var(--font-mono);min-width:48px;">0%</strong>
+          <div class="progress-bar"><div class="progress-fill" id="planFill"></div></div>
+          <span id="planCounter" style="font-size:13px;color:var(--ink-secondary);white-space:nowrap;">0 из 13 выполнено</span>
+        </div>
+
+        <div class="chk-list" id="checklistContainer"></div>
+      </section>
+
+      <!-- 9. OWNER DECISIONS -->
+      <section class="panel" id="decisions">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">5 решений владельца перед внедрением (TO CONFIRM)</h2>
+            <p class="sec-sub">Выберите предпочтительный вариант по каждому из 5 открытых вопросов и скопируйте готовое ТЗ-подтверждение для разработчика.</p>
+          </div>
+          <button class="btn btn-primary" id="copyDecBtn" type="button">Скопировать выбранные решения</button>
+        </div>
+
+        <div class="dec-grid" id="decisionsContainer"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"audit": {"meta": {"domain": "mkr-tech.ru", "url": "https://mkr-tech.ru/", "audit_date": "2026-12-29", "pages_crawled": 43, "html_pages": 32, "sitemap_urls": 29, "data_sources": ["seomator-audit (43-URL full-site crawl + 15-page CWV crawl + mobile single-page)", "Playwright Chromium live CWV & DOM parity (5 key templates, desktop 1440px & mobile 390px)", "sitemap_discovery.py (--expand)", "transport_check.py", "Offline full-site HTML/Schema/Image/Video/Link audit across all 29/29 sitemap URLs", "render_page.py & capture_screenshot.py & analyze_visual.py (desktop & mobile screenshots)", "page_checks.py & content_quality.py", "agentic_check.py & agent_ux_check.py", "WebSearch (zero-paid-tool GEO Search & Entity Grounding fallback)"], "unavailable": ["GSC", "GA4", "CrUX (real field INP / LCP)", "PageSpeed Insights API (no API key)", "DataForSEO (no paid keyword volumes)", "Common Crawl backlinks", "SEOmator internal CWV browser capture (timed out on Windows; replaced with direct Playwright Chromium PerformanceObserver measurements on 5 templates)"]}, "summary": {"health_score": 78.3, "business_type": "Russian Engineering Hardware Brand & D2C Marketplace Showcase (Food Waste Disposers, True RMS Multimeters & Oscilloscopes, Car Soft-Close Doors MKR Drive, Android Manual App)", "top_findings": ["11 бинарных файлов прошивок .ZTK (по 685 КБ – 1.2 МБ, ~8 МБ суммарно) отдаются OpenResty вообще БЕЗ заголовка Content-Type, без Content-Disposition и без X-Robots-Tag: noindex — поисковые краулеры (включая SEOmator) скачивают их и пытаются индексировать сырые байты прошивки как HTML-страницы (33 из 50 критических правил обхода вызваны именно .ZTK).", "Главная страница mkr-tech.ru — сверхтонкий визуальный сплит-роутер: всего 39–45 видимых слов (text/HTML 2.5%), 0 подзаголовков H2/H3, 0 списков/таблиц (провал geo-content-structure), H1 не виден на первом экране (h1_visible: false), а третье направление бренда MKR Drive вообще отсутствует в визуальном герое при упоминании в Title и H1.", "Критическая ошибка Schema.org Product на /mk-m7/ (нет offers, review и aggregateRating — ошибка Google Search Console) и на /kak-polzovatsya-multimetrom/ (4 вложенных Product в TechArticle.about без image/offers и со скрытыми ratingValue 4.9), плюс расхождение dateModified (2026-07-29) с sitemap lastmod (2026-12-24).", "Нарушение RFC 9309 в robots.txt: 9 именованных групп ИИ-ботов (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot, Google-Extended, YandexAdditional, Applebot-Extended) содержат только Allow: / и НЕ повторяют Disallow из User-agent: * — по стандарту RFC 9309 они игнорируют секцию * и получают доступ к /wp-admin/, /wp-login.php, /?s= и /feed/; группа Claude-SearchBot явно не прописана.", "Производительность и вес HTML/DOM: страница /kak-polzovatsya-multimetrom/ весит 516.5 КБ сырого HTML и содержит 4 734 DOM-узла (все 4 симулятора мультиметров рендерятся одновременно в SSR), /mk-m6/ — 2 398 DOM-узлов и 1.46 МБ; 23.4 КБ одинакового inline CSS дублируется на всех 29/29 страницах; на главной desktop холодный FCP 3.40s / LCP 3.50s (CSS background-image без preload/fetchpriority); отсутствуют HTML Cache-Control, Brotli и HTTP/3; 5–6 видео на fwd-1/izmelchiteli/profi грузятся с preload='metadata' (5 прерываемых запросов MP4 на fwd-1).", "Сквозные дефекты доступности, мета-тегов и медиа на 29/29 страницах: <textarea id='mkr-chat-input'> без <label>, пустой <a aria-label='MAX'> без href и <a href='#'>Настройки cookies<\/a> на всех 29 страницах; 28/29 Title длиннее 60 симв. (до 121 симв.) и 16/29 Description > 155 симв. (4 статьи блога обрезаны на полуслове «…»); 51/353 картинок без alt, 223/353 без width/height, 34/34 видео без субтитров; слабый CSP без default-src/script-src/object-src."], "quick_wins": ["Добавить 4 строки в OpenResty/Nginx для location ~* \\.ztk$ (default_type application/octet-stream, Content-Disposition: attachment, X-Robots-Tag: noindex, nofollow) — мгновенно устранит индексацию 11 бинарных прошивок и поднимет общую оценку SEOmator.", "Исправить /robots.txt по RFC 9309 (повторить Disallow внутри групп ИИ-ботов, добавить Claude-SearchBot и закрыть /*.ZTK$) и поправить 3 голых URL в /llms.txt + добавить <link rel='llms'> в <head>.", "Починить JSON-LD Product на /mk-m7/ (добавить Offer PreOrder/InStock), заменить невалидные Product в TechArticle.about на /kak-polzovatsya-multimetrom/ на чистые Thing-ссылки и обогатить Organization/WebSite (logo, address, contactPoint, SearchAction).", "Исправить 3 сквозных бага шаблона на всех 29 страницах: добавить <label>/aria-label для mkr-chat-input, убрать пустой <a aria-label='MAX'> без href, заменить <a href='#'>Настройки cookies<\/a> на <button type='button'> и убрать пустой src='' у лайтбоксов на mk-m4..m7.", "Обновить Title и Description на 18 приоритетных URL (убрать Title 96–121 симв. и обрезанные на полуслове «…» описания 4 статей блога) + перелинковать 7 статей блога (сейчас 1–2 входящих ссылки) с товарных страниц."]}, "categories": [{"name": "Technical SEO", "score": 76, "weight": 22, "what_works": ["Валидный TLS 1.3 и сертификат Let's Encrypt (mkr-tech.ru + www.mkr-tech.ru, 67 дней до истечения).", "Чистые 1-шаговые 301-редиректы HTTP -> HTTPS, www -> non-www и /sitemap.xml -> /wp-sitemap.xml.", "Валидный /wp-sitemap.xml (29 уникальных URL: 19 страниц + 10 статей), 29/29 возвращают HTTP 200, 0 дублей, валидные даты lastmod.", "Чистый SSR HTML (js_gap: false), 0 ошибок консоли во всех 10 прогонах Playwright (desktop + mobile), корректный HTTP 404 (нет soft-404), 0 cookies на главной.", "0 битых внутренних ссылок на всех 29 страницах и чистые ЧПУ со слешем на конце."], "findings": [{"title": "11 бинарных файлов прошивок .ZTK отдаются без Content-Type и X-Robots-Tag: noindex", "severity": "Critical", "description": "Файлы прошивок осциллографа MKR MK-02 и MK-01 (11 файлов .ZTK по 685 КБ – 1.2 МБ) отдаются OpenResty со статусом 200 OK вообще без заголовка Content-Type, без Content-Disposition и без X-Robots-Tag. Краулеры скачивают ~8 МБ бинарника и пытаются парсить их как HTML-страницы (33 из 50 критических правил в 43-страничном крауле SEOmator).", "recommendation": "Добавить в OpenResty блок location ~* \\.ztk$ с default_type application/octet-stream, Content-Disposition: attachment и X-Robots-Tag: noindex, nofollow + продублировать запрет /*.ZTK$ в robots.txt.", "effort": "Low", "surface": "Hosting/DNS", "verify_check": "curl -sI на .ZTK возвращает Content-Type: application/octet-stream и X-Robots-Tag: noindex, nofollow; при повторном обходе SEOmator число URL падает с 43 до 32 HTML-страниц."}, {"title": "Именованные группы ИИ-ботов в robots.txt нарушают RFC 9309 и открывают /wp-admin/ и /?s=", "severity": "High", "description": "В /robots.txt 9 групп ИИ-краулеров (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot, Google-Extended, YandexAdditional, Applebot-Extended) содержат только Allow: /. По стандарту RFC 9309 именованная группа полностью игнорирует User-agent: *, поэтому этим ботам разрешён обход /wp-admin/, /wp-login.php, /?s=, /search/, /feed/. Кроме того, Claude-SearchBot не указан явно.", "recommendation": "Объединить ИИ-ботов в блок с явным повторением всех Disallow из User-agent: * (включая /*.ZTK$) и добавить Claude-SearchBot (готовый файл 01-robots-txt.txt).", "effort": "Low", "surface": "Hosting/DNS", "verify_check": "Проверка парсером robots.txt: для GPTBot и ClaudeBot пути /wp-admin/, /?s= и /feed/ возвращают Disallowed, а / и /llms.txt — Allowed."}, {"title": "Слабый Content-Security-Policy (нет default-src/script-src/object-src), неполный HSTS и нет COOP", "severity": "High", "description": "Текущий CSP (frame-ancestors 'self'; form-action 'self'; base-uri 'self'; upgrade-insecure-requests) не ограничивает выполнение скриптов (SEOmator security-csp-xss: critical на всех страницах). HSTS (max-age=31536000) не содержит includeSubDomains, отсутствует Cross-Origin-Opener-Policy. PHP-стек подтверждён (wp-json), версия скрыта (info advisory CVE-2026-109618/109619).", "recommendation": "Включить Content-Security-Policy-Report-Only из 05-openresty-nginx-config.conf на 3–7 дней, затем перевести в enforcing; добавить COOP: same-origin-allow-popups и includeSubDomains (после проверки поддоменов); проверить php -v.", "effort": "Medium", "surface": "Hosting/DNS", "verify_check": "transport_check.py возвращает 0 findings; SEOmator security-csp-xss = pass."}, {"title": "Сквозные ошибки HTML-разметки на всех 29/29 страницах: пустой <a> MAX без href, href='#' и GET-форма", "severity": "Medium", "description": "На каждой из 29 страниц присутствуют <a aria-label='MAX' class='mkr-social mkr-social--max'> без атрибута href (контакт MAX ещё не запущен), ссылка <a href='#'>Настройки cookies<\/a> вместо <button type='button'> и форма чата с методом GET (technical-form-get-method).", "recommendation": "Убрать пустой <a> MAX (или заменить на <span aria-disabled='true'>) до появления ссылки, перевести Настройки cookies на <button type='button'>, переключить форму чата на POST/JS-обработчик.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "SEOmator links-invalid = 0, content-broken-html = 0, technical-form-get-method = 0."}]}, {"name": "Content Quality", "score": 82, "weight": 23, "what_works": ["Глубокий экспертный инженерный контент на товарных и информационных страницах: 635–4 364 слова на карточках и в статьях, реальный сравнительный тест MK-M5 рядом с Fluke, точные метрологические таблицы и PDF-инструкции.", "Высокий уровень прозрачности и доверия (E-E-A-T): в футере и контактах указаны ИП Мокрецов Никита Вячеславович, ИНН 632156450413, ОГРНИП 323631200116728, реальный адрес в Тольятти (ул. 70 лет Октября, д. 56), режим работы, ссылка на декларацию ЕАЭС (pub.fsa.gov.ru) и честное объяснение двух кабинетов на Wildberries.", "Нулевой уровень «водности» и ИИ-шаблонов (content_quality.py: filler_score=0, ai_pattern_score=0)."], "findings": [{"title": "Главная страница — ультра-тонкий визуальный роутер (39–45 видимых слов, 0 H2/H3, нет MKR Drive)", "severity": "Critical", "description": "Главная страница mkr-tech.ru состоит из 2 карточек («Измельчители MKR ДОМ» и «Мультиметры MKR ПРОФИ»): всего 39–45 видимых слов (text/HTML 2.5%), 0 подзаголовков H2/H3, 0 списков и таблиц, H1 скрыт с первого экрана (h1_visible: false), а третье направление MKR Drive вообще отсутствует на первом экране при упоминании в Title и H1.", "recommendation": "Сохранив чистый первый экран, добавить ниже линии сгиба инженерный блок (~340 слов, H2/H3, таблицу сравнения моделей, антиконтрафактный блок и ссылки на MKR Drive и гиды из 03-homepage-seo-block.md) + вывести MKR Drive в главный роутер.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "SEOmator content-word-count >= 300, content-text-html-ratio >= 10%, geo-content-structure = 4/4, analyze_visual.py h1_visible = true."}, {"title": "Анонимное авторство в 10 статьях блога (Organization вместо Person) и тонкая страница /kontakty/", "severity": "Medium", "description": "Все 10 статей блога и TechArticle подписаны безличным Organization без указания инженера-автора (Person) и биографии; на странице /kontakty/ всего 0 подзаголовков H2 и ~65 слов основного текста.", "recommendation": "Подтвердить с владельцем публикацию имени основателя/инженера в статьях блога с разметкой Person и расширить /kontakty/ структурированными H2-блоками (самовывоз/отправка СДЭК, реквизиты, опт, поддержка).", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "Наличие авторского блока и Person JSON-LD на 10 статьях блога; H2-структура на /kontakty/."}]}, {"name": "On-Page SEO", "score": 78, "weight": 20, "what_works": ["0 дублей Title, 0 дублей Meta Description, 0 дублей H1, 0 отсутствующих Title/Description/H1 на всех 29/29 страницах sitemap.", "100% страниц имеют корректные самоссылающиеся canonical и чистые URL.", "Единственный H1 на каждой из 29 страниц и zero orphan pages в sitemap."], "findings": [{"title": "Передлинённые Title (28/29 стр., до 121 симв.) и обрезанные Description (16/29 стр., 4 статьи обрываются на «…»)", "severity": "High", "description": "Из 29 страниц только /kontakty/ (60 симв.) укладывается в 60 символов Title; статьи блога достигают 96, 103 и 121 символа (обрезаются в SERP > 580px). У 16 страниц Description длиннее 155 символов (до 228 симв., >920px), а у 4 статей блога WordPress-анонс оборван прямо внутри мета-тега («объясняем, к…», «где п…», «мы лучше —…»).", "recommendation": "Внедрить 18 оптимизированных пар Title (<=60 симв.) и Description (114–127 симв., <=920px) из готового файла 04-titles-and-descriptions.csv.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "SEOmator content-title-pixel-width = 0, content-description-pixel-width = 0, core-title-length = 0."}, {"title": "Слабая внутренняя перелинковка 7 из 10 статей блога (всего 1–2 входящих ссылки)", "severity": "High", "description": "4 ключевые статьи (mkr-mk-m5-vs-fluke-test, kak-vybrat-multimetr-gid, izmelchitel-pishchevyh-othodov-neobhodimost, mkr-m4-i-m5-dva-multimetra) имеют всего по 1 входящей внутренней ссылке (только из /nash-blog/), ещё 2 статьи — по 2 ссылки. При этом они отвечают на главные коммерческие возражения покупателей.", "recommendation": "Добавить контекстные ссылки на эти статьи с товарных страниц (/fwd-1/, /fwd-2/, /izmelchiteli/, /mk-m4/, /mk-m5/, /mk-m6/, /profi/) и с нового SEO-блока главной страницы.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "Каждая статья блога получает >= 4 релевантных входящих внутренних ссылки из основного контента."}, {"title": "Сквозные дефекты доступности: <textarea id='mkr-chat-input'> без label (29/29 стр.) и aria-hidden focusable", "severity": "High", "description": "На всех 29/29 страницах поле ввода чата #mkr-chat-input не имеет <label> или aria-label (SEOmator a11y-form-labels: critical). На странице инструкции и в блоге найдены фокусируемые элементы внутри aria-hidden='true' (a11y-aria-hidden-focusable: critical), нет skip-link и дублируются анкоры 'mkr' / 'telegram' на разные URL.", "recommendation": "Добавить скрытый <label for='mkr-chat-input'> + aria-label, атрибут inert на скрытые вкладки/модалки, skip-link и уникальные aria-label для чата и канала Telegram (инструкция в 06-wordpress-a11y-cwv-fixes.md).", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "SEOmator a11y-form-labels = 0, a11y-aria-hidden-focusable = 0, a11y-skip-link = pass."}]}, {"name": "Schema / Structured Data", "score": 80, "weight": 10, "what_works": ["Сильная и продуманная JSON-LD база: валидные Organization (с 11 профилями sameAs), WebSite, BreadcrumbList (на 28/29 стр.), Product (на 7 товарных карточках), Article/TechArticle (на всех статьях), SoftwareApplication (на /app/ и прошивке /profi/), VideoObject и ItemList (на /dovodchiki-dverey/).", "0 синтаксических ошибок JSON-LD на всех 29 страницах."], "findings": [{"title": "Критическая ошибка Product Schema на /mk-m7/ (нет offers) и на /kak-polzovatsya-multimetrom/ (вложенные Product без image/offers)", "severity": "Critical", "description": "На странице новинки /mk-m7/ объект Product не содержит offers, review и aggregateRating (обязательное требование Google для Product). На /kak-polzovatsya-multimetrom/ в TechArticle.about вложены 4 объекта Product без image и offers, да ещё с aggregateRating 4.9, которого нет в видимом тексте (schema-rating-scope), а dateModified (2026-07-29) расходится с sitemap lastmod (2026-12-24).", "recommendation": "Добавить Offer (PreOrder или InStock после подтверждения цены) на /mk-m7/; заменить Product в TechArticle.about на чистые ссылки Thing/@id, добавить image и синхронизировать dateModified (готовый JSON-LD в 02-schema-jsonld-fixes.jsonld).", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "Google Rich Results Test без ошибок на /mk-m7/ и /kak-polzovatsya-multimetrom/; SEOmator schema-product = 0 failures."}, {"title": "Неполные Organization (нет logo, address, contactPoint), WebSite (нет SearchAction) и Offer; 12 страниц с FAQPage (Info)", "severity": "Medium", "description": "Organization не содержит logo, postalAddress (Тольятти), foundingDate (2023) и contactPoint; WebSite без SearchAction; у существующих Offer на 6 товарах нет itemCondition, priceValidUntil и hasMerchantReturnPolicy (а у mk-02 нет bestRating). На 12 страницах присутствует FAQPage — по правилам Google от 7 мая 2026 расширенные сниппеты FAQ отключены для всех сайтов (статус Info: удалять не требуется, но на богатый сниппет и гарантированный ИИ-буст не рассчитывать).", "recommendation": "Обновить Organization+WebSite и дополнить Offer готовыми сниппетами из 02-schema-jsonld-fixes.jsonld; добавить ItemList на /katalog/, /izmelchiteli/ и /profi/.", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "SEOmator schema-required-fields = 0 warnings, schema-website-search = pass."}]}, {"name": "Performance (CWV)", "score": 74, "weight": 10, "what_works": ["Быстрый TTFB на всех 5 проверенных шаблонах в Playwright Chromium: 114–249 мс (норма < 800 мс).", "Отличная визуальная стабильность CLS: 0.0000 – 0.0003 на всех 5 шаблонах (desktop + mobile).", "Быстрая мобильная загрузка главной при прогретом соединении: FCP 468 мс, LCP 468 мс, 210 КБ, DOM 284 узла, 0 горизонтального скролла (ovfX=False на всех 5 шаблонах)."], "findings": [{"title": "Тяжёлый HTML 516.5 КБ и 4 734 DOM-узла на /kak-polzovatsya-multimetrom/ (и 2 398 DOM на /mk-m6/)", "severity": "Critical", "description": "На странице интерактивной инструкции в первичном SSR-HTML одновременно выводятся все 4 полных тренажёра (MK-M6/M7/M5/M4) — документ весит 516.5 КБ (>500 КБ лимит SEOmator htmlval-size-limit) и содержит 4 734 DOM-узла (почти в 6 раз выше цели 800). На /mk-m6/ — 2 398 DOM-узлов и 1.46 МБ передаваемых данных; на /o-kompanii/ — 75.8 КБ inline SVG.", "recommendation": "Рендерить в SSR только активный тренажёр (MK-M6) + текстовые таблицы всех 4 моделей, а симуляторы MK-M7/M5/M4 монтировать лениво при клике вкладки (сократит HTML до ~140 КБ и DOM до ~1 200 узлов).", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "HTML /kak-polzovatsya-multimetrom/ < 200 КБ, DOM < 1 500 узлов; SEOmator htmlval-size-limit и perf-page-weight = pass."}, {"title": "Холодный desktop LCP 3.50s (FCP 3.40s) на главной, CSS background-image LCP и 23.4 КБ дубля inline CSS", "severity": "High", "description": "При холодном открытии главной на desktop зафиксированы FCP 3 396 мс и LCP 3 504 мс (>2 500 мс). На 4 из 5 шаблонов LCP-элемент задан через CSS background-image без preload/fetchpriority; 23.4 КБ одинакового inline CSS дублируются на каждой из 29 страниц + подключаются 5–7 внешних CSS-файлов; на /fwd-1/ 5 MP4-видео с preload='metadata' создают 5 прерываемых запросов при загрузке. На сервере нет HTML Cache-Control, Brotli и alt-svc (HTTP/3). INP не измерялся в лабе (требует CrUX/RUM).", "recommendation": "Вынести 23.4 КБ общего CSS в кэшируемый файл, объединить CSS до 2–3 файлов, перевести hero LCP на <img fetchpriority='high'> или preload, поставить preload='none'+poster на 17 видео и включить Brotli/HTTP2/Cache-Control в OpenResty.", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "Повторный замер Playwright: холодный desktop LCP <= 1.8s, 0 прерванных MP4-запросов на /fwd-1/, Content-Encoding: br."}]}, {"name": "AI Search Readiness", "score": 83, "weight": 10, "what_works": ["Опубликован насыщенный /llms.txt (11.8 КБ, HTTP 200, Lighthouse PASS) с точными техническими фактами, сверенными с корпусом и инструкциями, и предупреждением о карточках-клонах на маркетплейсах.", "Сильное брендовое и продуктовое цитирование в GEO-тесте (WebSearch Proxy): 4 из 6 запросов — сайт mkr-tech.ru появляется и цитируется с точными характеристиками (MK-M6 CAT III 600 В, FWD-1, MKR Drive).", "Осознанно открыт доступ ИИ-краулерам, чистый SSR и 100/100 по эвристике agent_ux_check.py (0 проблем доступности для ИИ-агентов)."], "findings": [{"title": "Нулевая видимость (0/2) по небрендовым категорийным коммерческим запросам + провал структуры главной", "severity": "High", "description": "По запросам «лучший измельчитель пищевых отходов для раковины купить россия» и «лучший цифровой мультиметр True RMS для дома и авто» в ИИ- и поисковых подборках доминируют Bone Crusher, Waste Fighter, Bort, Omoikiri, UNI-T, AstroAI, Fluke — MKR не упоминается. На главной 0 H2/H3 и 0 таблиц (geo-content-structure critical).", "recommendation": "Добавить структурированный блок и сравнительную таблицу на главную (03-homepage-seo-block.md), создать 2 объективных сравнительных гайда («MKR FWD-1 vs Bone Crusher / Bort / Omoikiri» и «Сравнение True RMS мультиметров до 3 000 руб.») и усилить внешние обзоры на Habr/Pikabu/YouTube/iXBT.", "effort": "Medium", "surface": "Off-site/Editorial", "verify_check": "Повторный 6-запросный Search & Entity Grounding Check через 30 дней: появление MKR минимум в 1 из 2 категорийных запросов."}, {"title": "Гигиена llms.txt (3 голых URL вместо Markdown-ссылок) и отсутствие <link rel='llms'> в <head>", "severity": "Low", "description": "agentic_check.py выявил 3 предупреждения malformed-link в строках 66–68 /llms.txt (голые URL вместо [название](url)), а SEOmator geo-llms-txt не видит ссылку на /llms.txt в <head> страниц.", "recommendation": "Оформить строки 66–68 в /llms.txt по стандарту [название](url) и добавить <link rel='llms' href='https://mkr-tech.ru/llms.txt'> в wp_head (готово в 01-robots-txt.txt).", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "agentic_check.py возвращает 0 malformed-link; SEOmator geo-llms-txt = pass."}]}, {"name": "Images", "score": 68, "weight": 5, "what_works": ["Частичное внедрение WebP (~53% на продуктовых страницах), качественная предметная съёмка и схемы приборов.", "На главной 0 битых изображений и компактный суммарный вес (210–317 КБ)."], "findings": [{"title": "51/353 картинок без alt (14.4%), 223/353 без width/height (63.2%) и пустой <img src=''> на 4 карточках", "severity": "High", "description": "На 29 страницах 51 изображение не имеет alt (больше всего на /profi/: 9, /izmelchiteli/: 8, /nash-blog/: 6, /fwd-1/ и /fwd-2/: по 5), 223 картинки не задают width/height, на 2 изображениях первого экрана стоит loading='lazy', а на /mk-m4/, /mk-m5/, /mk-m6/ и /mk-m7/ присутствует невалидный лайтбокс-плейсхолдер <img alt='' src=''/>.", "recommendation": "Заполнить alt (или alt='' + aria-hidden='true' для декоративных иконок), проставить width/height, убрать пустой src='' в лайтбоксах и снять lazy с 1-го экрана (06-wordpress-a11y-cwv-fixes.md).", "effort": "Low", "surface": "Codebase/CMS", "verify_check": "Повторный скан 29 страниц: 0 missing alt на контентных картинках, 0 empty src='', SEOmator images-dimensions и perf-lazy-above-fold = pass."}, {"title": "34/34 видео без субтитров (<track>) и неподходящие пропорции og:image (2.33:1 и 900×900)", "severity": "Medium", "description": "Все 34 тега <video> на 6 страницах не имеют субтитров <track kind='captions'> (SEOmator a11y-video-captions: critical), 17 из них без poster. Картинки og:image на главной и /izmelchiteli/ имеют формат 2.33:1, на /fwd-1/ 2.16:1, а на mk-m4..m7 квадрат 900×900 вместо 1200×630 (обрезаются в Telegram/VK); на 3 служебных страницах нет og:url.", "recommendation": "Добавить WebVTT-субтитры и poster к ключевым видеообзорам; подготовить og:image 1200×630 для главной и товарных карточек; добавить og:url на страницы политики.", "effort": "Medium", "surface": "Codebase/CMS", "verify_check": "SEOmator a11y-video-captions = 0, social-og-image-reachable = pass, social-og-url-canonical = pass."}]}], "keyword_opportunities": {"data_source": "SERP-observed / zero-paid-tool fallback (no Google Ads / DataForSEO / GSC API keys configured; numeric volumes and positions intentionally null)", "items": [{"keyword": "измельчитель пищевых отходов для раковины купить", "cluster": "MKR ДОМ — Диспоузеры", "intent": "Transactional", "est_difficulty": "High (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not observed in top organic / AI category list", "serp_features": ["AI Overview", "Marketplaces", "Video"], "recommended_action": "Сократить Title /izmelchiteli/ (83->59 симв.), добавить ItemList и сравнение FWD-1/FWD-2 с конкурентами (Bone Crusher, Bort, Omoikiri)", "target_url": "https://mkr-tech.ru/izmelchiteli/"}, {"keyword": "измельчитель пищевых отходов MKR FWD-1 отзывы", "cluster": "MKR ДОМ — Диспоузеры", "intent": "Commercial", "est_difficulty": "Low (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Observed & cited in WebSearch", "serp_features": ["AI Overview", "Video", "Reviews"], "recommended_action": "Убрать 5 прерываемых видеозапросов (preload='none'), добавить субтитры к роликам и обогатить Product Offer", "target_url": "https://mkr-tech.ru/fwd-1/"}, {"keyword": "цифровой мультиметр True RMS для дома и авто", "cluster": "MKR ПРОФИ — Мультиметры", "intent": "Commercial", "est_difficulty": "High (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not observed in top category list", "serp_features": ["AI Overview", "Marketplaces", "Video"], "recommended_action": "Перелинковать /profi/ с тестом MK-M5 vs Fluke и гидом выбора, добавить ItemList и сравнительный материал против UNI-T/Habotest", "target_url": "https://mkr-tech.ru/profi/"}, {"keyword": "мультиметр MKR MK-M6 характеристики CAT III", "cluster": "MKR ПРОФИ — Мультиметры", "intent": "Commercial", "est_difficulty": "Low (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Observed & cited in WebSearch", "serp_features": ["AI Overview", "Video"], "recommended_action": "Сократить Title/Desc (70/201 -> 56/118), снизить DOM (2 398 узлов), убрать пустой <img src=''> и обновить og:image 1200×630", "target_url": "https://mkr-tech.ru/mk-m6/"}, {"keyword": "автоматический мультиметр MKR MK-M7 Type-C", "cluster": "MKR ПРОФИ — Мультиметры", "intent": "Transactional", "est_difficulty": "Low (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "New 2026 model", "serp_features": ["Organic", "Marketplaces"], "recommended_action": "СРОЧНО добавить Offer (PreOrder/InStock) в Product JSON-LD, сократить Title (79->53 симв.) и убрать пустой <img src=''>", "target_url": "https://mkr-tech.ru/mk-m7/"}, {"keyword": "как пользоваться мультиметром инструкция", "cluster": "Инструкции и обучение", "intent": "Informational", "est_difficulty": "High (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["AI Overview", "Video", "Images"], "recommended_action": "Снизить HTML 516.5 КБ и DOM 4 734 узла (ленивое монтирование 3 вкладок), починить TechArticle.about (убрать невалидные Product) и синхронизировать dateModified", "target_url": "https://mkr-tech.ru/kak-polzovatsya-multimetrom/"}, {"keyword": "доводчики дверей автомобиля Audi BMW VW Skoda", "cluster": "MKR Drive — Автодоводчики", "intent": "Transactional", "est_difficulty": "Medium (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Observed & cited for branded query", "serp_features": ["Video", "Marketplaces"], "recommended_action": "Вывести MKR Drive на главную страницу (сейчас отсутствует в герое!), добавить субтитры к видео и Offer в ItemList", "target_url": "https://mkr-tech.ru/dovodchiki-dverey/"}, {"keyword": "осциллограф мультиметр 50 МГц прошивка MK-02", "cluster": "MKR ПРОФИ — Осциллографы", "intent": "Commercial", "est_difficulty": "Low (SERP-inferred)", "opportunity": "Medium", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["Organic", "Video"], "recommended_action": "Закрыть 11 бинарных .ZTK файлов от индексации (Content-Type + X-Robots-Tag), сократить Desc (222->127 симв.) и добавить bestRating в AggregateRating", "target_url": "https://mkr-tech.ru/mk-02/"}, {"keyword": "как выбрать мультиметр для дома и авто", "cluster": "Блог и гиды", "intent": "Informational", "est_difficulty": "Medium (SERP-inferred)", "opportunity": "High", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["AI Overview", "Video"], "recommended_action": "Сократить Title с 121 до 57 симв., убрать обрыв Description «где п…» и добавить >=4 входящих ссылки с /profi/ и карточек", "target_url": "https://mkr-tech.ru/kak-vybrat-multimetr-gid/"}, {"keyword": "мультиметры оптом с НДС ЕАЭС", "cluster": "B2B / Опт", "intent": "Transactional", "est_difficulty": "Low (SERP-inferred)", "opportunity": "Medium", "search_volume": null, "difficulty_score": null, "current_position": null, "current_ranking": "Not measured", "serp_features": ["Organic"], "recommended_action": "Сократить Title (70->58 симв.) и усилить перелинковку с главной и /profi/", "target_url": "https://mkr-tech.ru/dlya-biznesa/"}]}, "paa_and_questions": {"data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)", "items": [{"question": "Почему у MKR два кабинета на Wildberries и где безопасно купить оригинал без подделок?", "source_type": "autocomplete_or_forum", "intent": "Commercial", "funnel_stage": "BOFU", "answered_on_site": true, "target_url": "https://mkr-tech.ru/pochemu-u-mkr-dva-kabineta-na-wildberries/", "serp_format": "Direct answer block + official seller links"}, {"question": "В чём разница между измельчителями MKR FWD-1 и FWD-2?", "source_type": "inferred_question", "intent": "Commercial", "funnel_stage": "BOFU", "answered_on_site": true, "target_url": "https://mkr-tech.ru/izmelchiteli/", "serp_format": "Comparison table"}, {"question": "Какой мультиметр MKR выбрать: MK-M4, MK-M5, MK-M6 или новый автомат MK-M7?", "source_type": "inferred_question", "intent": "Commercial", "funnel_stage": "BOFU", "answered_on_site": true, "target_url": "https://mkr-tech.ru/profi/", "serp_format": "Comparison table"}, {"question": "Чем отличается гарантированный срок службы 10 лет от гарантии 6 месяцев на диспоузер MKR?", "source_type": "inferred_question", "intent": "Commercial", "funnel_stage": "MOFU", "answered_on_site": true, "target_url": "https://mkr-tech.ru/garantirovannyj-srok-sluzhby-10-let/", "serp_format": "Direct answer block"}, {"question": "Нужно ли врезаться в проводку или кодировать блоки при установке доводчиков MKR Drive?", "source_type": "inferred_question", "intent": "Commercial", "funnel_stage": "BOFU", "answered_on_site": true, "target_url": "https://mkr-tech.ru/dovodchiki-dverey/", "serp_format": "Direct answer block + PDF manual"}, {"question": "Как проверить точность бюджетного мультиметра True RMS (сравнение с Fluke)?", "source_type": "inferred_question", "intent": "Informational", "funnel_stage": "TOFU", "answered_on_site": true, "target_url": "https://mkr-tech.ru/mkr-mk-m5-vs-fluke-test/", "serp_format": "Comparison table + video proof"}]}, "competitor_comparison": {"selection_method": "Top organic SERP & AI-citation overlap across 2 core non-branded category queries (лучший измельчитель пищевых отходов, лучший цифровой мультиметр True RMS)", "competitors": ["Bone Crusher / Bort / Omoikiri", "UNI-T / Habotest / AstroAI", "Fluke / КВТ"], "dimensions": [{"dimension": "Инженерная глубина и интерактивные инструменты на сайте", "your_site": "Уникальное преимущество: живые веб-тренажёры мультиметров, бесплатное Android-приложение без рекламы, прошивки MK-02 и честный тест с Fluke", "competitors": "В основном статические каталоги без интерактивных симуляторов и офлайн-приложений", "winner": "Your Site"}, {"dimension": "Видимость в небрендовых рейтинговых и категорийных запросах (GEO/SEO)", "your_site": "0/2 попаданий в небрендовые подборки «лучший диспоузер» и «лучший мультиметр True RMS»", "competitors": "Bone Crusher, Bort, Omoikiri, Status, UNI-T, Habotest, AstroAI, Fluke доминируют в обзорах DNS, iXBT, РБК, КП, Роскачества", "winner": "Competitors"}, {"dimension": "Техническая чистота и AI-готовность", "your_site": "Очень сильный llms.txt и SSR, но портят 11 немаркированных .ZTK файлов, тонкая главная (39 слов) и 516 КБ на инструкции", "competitors": "Крупные бренды часто слабее по llms.txt, но имеют более насыщенные главные страницы и внешние обзоры", "winner": "Tie"}]}, "content_gaps": [{"topic": "Структурированный SEO/GEO-блок на главной странице (с MKR Drive, таблицей моделей и антиконтрафактом)", "gap_type": "Thin coverage", "funnel_stage": "BOFU", "why_it_matters": "Сейчас на главной всего 39 видимых слов, 0 H2/H3, 0 таблиц и вообще нет визуального упоминания MKR Drive", "recommended_format": "Comparison page", "priority": "Critical", "effort": "Low"}, {"topic": "Сравнительный обзор измельчителей: MKR FWD-1/FWD-2 vs Bone Crusher, Bort, Omoikiri и Status", "gap_type": "Missing comparison", "funnel_stage": "MOFU", "why_it_matters": "Помогает пробиться в небрендовый категорийный спрос и ИИ-подборки «лучший диспоузер для раковины»", "recommended_format": "Comparison page", "priority": "High", "effort": "Medium"}, {"topic": "Инженерное сравнение цифровых мультиметров True RMS до 3 000–5 000 руб. (MKR vs UNI-T / Habotest / КВТ)", "gap_type": "Missing comparison", "funnel_stage": "MOFU", "why_it_matters": "Закрывает пробел по небрендовому запросу «лучший мультиметр True RMS для дома и авто», где сейчас доминируют UNI-T и Habotest", "recommended_format": "Guide", "priority": "High", "effort": "Medium"}, {"topic": "Независимые внешние обзоры и публикации (iXBT, Habr, Drive2 для MKR Drive, Дзен, Отзовик)", "gap_type": "Missing proof", "funnel_stage": "TOFU", "why_it_matters": "ИИ-ассистенты формируют категорийные рейтинги на основе сторонних обзоров — одного собственного сайта недостаточно для попадания в топ-подборки", "recommended_format": "Guide", "priority": "High", "effort": "High"}], "ai_readiness": {"summary": "Один из самых подготовленных к GEO сайтов малого/среднего бизнеса: есть 11.8 КБ /llms.txt с проверенными фактами, чистый SSR, 100/100 Agent-UX и 4/6 цитирований по брендовым/модельным запросам. Главные точки роста: исправить RFC 9309 утечку Disallow в robots.txt, добавить контент/таблицу на главную, закрыть .ZTK и пробиться в небрендовые категорийные подборки.", "score": 83, "citability_score": 80, "agentic_fraction": "Not measured (local Lighthouse Agentic not run; agent_ux_check heuristic = 100/100, agentic_check P0=3/3 pass, P1=3/3 pass)", "llms_txt": "Present (11.8 KB, HTTP 200, Lighthouse PASS; 3 minor malformed-link format notes on lines 66-68)", "crawlers": {"Googlebot": "Allowed (via *)", "OAI-SearchBot": "Allowed (named — RFC 9309 Disallow missing!)", "Claude-SearchBot": "Allowed (via * — not named explicitly)", "PerplexityBot": "Allowed (named — RFC 9309 Disallow missing!)", "GPTBot": "Allowed (named — RFC 9309 Disallow missing!)", "ClaudeBot": "Allowed (named — RFC 9309 Disallow missing!)", "Google-Extended": "Allowed (named — RFC 9309 Disallow missing!)", "Applebot-Extended": "Allowed (named — RFC 9309 Disallow missing!)", "CCBot": "Allowed (via *)"}}, "assistant_visibility": {"tested_date": "2026-12-29", "recheck_date": "2027-01-28", "method": "Search & Entity Grounding Check (WebSearch Proxy)", "disclaimer": "Снимок на дату 2026-12-29 через WebSearch Proxy (направленный индикатор, не заменяет платные скраперы живых ИИ-ассистентов; ответы зависят от модели, региона и сессии).", "queries": [{"query": "\"MKR\" мультиметр OR измельчитель \"mkr-tech\"", "query_type": "Brand", "appeared": true, "domain_cited": true, "sources_cited": ["mkr-tech.ru", "youtube.com", "ozon.ru", "wildberries.ru"], "factual_errors": "None"}, {"query": "MKR измельчитель пищевых отходов FWD-1 отзывы", "query_type": "Brand", "appeared": true, "domain_cited": true, "sources_cited": ["mkr-tech.ru", "market.yandex.ru", "ozon.ru", "wildberries.ru", "otzovik.com"], "factual_errors": "None"}, {"query": "мультиметр MKR MK-M6 характеристики CAT III", "query_type": "Use-Case", "appeared": true, "domain_cited": true, "sources_cited": ["mkr-tech.ru", "youtube.com", "pikabu.ru", "ozon.ru", "wildberries.ru"], "factual_errors": "None (характеристики CAT III 600 В, True RMS, 6000 отсчётов, LCR процитированы точно)"}, {"query": "доводчики дверей автомобиля MKR Drive Audi BMW VW", "query_type": "Use-Case", "appeared": true, "domain_cited": true, "sources_cited": ["mkr-tech.ru", "wildberries.ru"], "factual_errors": "None"}, {"query": "лучший измельчитель пищевых отходов для раковины купить россия", "query_type": "Category", "appeared": false, "domain_cited": false, "sources_cited": ["Bone Crusher", "Waste Fighter", "Stoewer", "Bort", "InSinkErator", "Omoikiri", "Status"], "factual_errors": "Бренд MKR отсутствует в небрендовой категорийной подборке."}, {"query": "лучший цифровой мультиметр True RMS для дома и авто", "query_type": "Category", "appeared": false, "domain_cited": false, "sources_cited": ["AstroAI", "Kaiweets", "UNI-T", "Habotest", "KVT", "Fluke"], "factual_errors": "Бренд MKR отсутствует в небрендовой категорийной подборке."}]}, "offsite_entity": {"canonical_name": "MKR (ИП Мокрецов Никита Вячеславович)", "alternate_names": ["МКР", "МКР технологии", "MKR ДОМ", "MKR ПРОФИ", "MKR Drive"], "profiles": [{"platform": "Wildberries (2 официальных кабинета)", "url": "https://www.wildberries.ru/seller/574064", "links_to_site": true, "name_match": "Exact", "facts_status": "Aligned", "notes": "Оба официальных кабинета (российский 574064 и зарубежный 250176097) указаны в Organization sameAs и объяснены на сайте; на площадке встречаются карточки-клоны."}, {"platform": "Ozon", "url": "https://www.ozon.ru/seller/mkr/", "links_to_site": true, "name_match": "Exact", "facts_status": "Aligned", "notes": "Указан в Organization sameAs."}, {"platform": "Яндекс Маркет", "url": "https://market.yandex.ru/business--mkr-tekhnologii/65739877", "links_to_site": true, "name_match": "Exact", "facts_status": "Aligned", "notes": "Указан в Organization sameAs."}, {"platform": "Авито", "url": "https://www.avito.ru/brands/12c5443a2f37b3a1420f245d2c948c23/all", "links_to_site": true, "name_match": "Exact", "facts_status": "Aligned", "notes": "Указан в Organization sameAs."}, {"platform": "Telegram (@MKRtechnic + @MKR_tg)", "url": "https://t.me/MKRtechnic", "links_to_site": true, "name_match": "Exact", "facts_status": "Aligned", "notes": "Канал указан в sameAs, чат поддержки @MKR_tg — на сайте; в HTML у обеих ссылок одинаковый анкор «Telegram» (лучше развести aria-label)."}, {"platform": "VK / YouTube / RuTube / Дзен / Pikabu", "url": "https://vk.com/mkr.tech", "links_to_site": true, "name_match": "Exact", "facts_status": "Aligned", "notes": "Все 5 площадок единым списком прописаны в sameAs и в футере. Примечание: ссылки на youtube.com/@MKR.technic и t.me/MKR_tg не прошли локальный DNS/таймаут-чек SEOmator — это ограничение локальной сети аудита, не битые ссылки."}, {"platform": "RuStore", "url": "https://www.rustore.ru/catalog/app/ru.mkrtech.multimeter", "links_to_site": true, "name_match": "Exact", "facts_status": "Aligned", "notes": "Официальное Android-приложение «MKR Мультиметр — инструкция» (ru.mkrtech.multimeter)."}, {"platform": "MAX (мессенджер)", "url": "https://mkr-tech.ru/kontakty/", "links_to_site": false, "name_match": "Split", "facts_status": "Stale", "notes": "На всех 29 страницах в шапке выведена иконка <a aria-label='MAX'> вообще без href («ссылку добавим позже»)."}], "fact_contradictions": ["На главной странице в <title> и <h1> заявлено 3 направления («измельчители, мультиметры и доводчики»), но визуальный сплит-роутер показывает только 2 («Измельчители» и «Мультиметры»), скрывая MKR Drive.", "На странице /kak-polzovatsya-multimetrom/ дата обновления в TechArticle JSON-LD (2026-07-29) отстаёт от даты lastmod в wp-sitemap.xml (2026-12-24)."]}, "fix_kit": {"fixes_dir": "fixes/", "unconfirmed_facts": ["TO CONFIRM: Ориентировочная цена (RUB) и дата старта продаж мультиметра MKR MK-M7 для поля offers в Product JSON-LD (/mk-m7/).", "TO CONFIRM: Политика допуска training-ботов (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) в /robots.txt — оставить открытыми или оставить только search/user-ботов.", "TO CONFIRM: Отсутствие HTTP-only поддоменов *.mkr-tech.ru перед включением HSTS includeSubDomains.", "TO CONFIRM: Готовность ссылки на мессенджер MAX (убрать пустой <a> до запуска) и готовность указывать именного автора (Person) в 10 статьях блога.", "TO CONFIRM: Фактическая версия PHP на сервере OpenResty (выполнить php -v для сверки с CVE-2026-109618 / CVE-2026-109619)."], "files": [{"filename": "01-robots-txt.txt", "type": "txt", "title": "RFC 9309 robots.txt (AI Disallow fix + Claude-SearchBot + .ZTK block) & llms.txt patch", "target": "/robots.txt, /llms.txt and <head>", "impact": "High", "effort": "Low", "ready_to_paste": true}, {"filename": "02-schema-jsonld-fixes.jsonld", "type": "jsonld", "title": "Enriched Organization+WebSite, MK-M7 Product Offer fix & TechArticle fix", "target": "Homepage, /mk-m7/, /kak-polzovatsya-multimetrom/ & product pages", "impact": "High", "effort": "Low", "ready_to_paste": true}, {"filename": "03-homepage-seo-block.md", "type": "md", "title": "Below-the-fold Homepage SEO/GEO block (340 words, H2/H3, specs table, MKR Drive)", "target": "Homepage plugin mkr-router-home", "impact": "High", "effort": "Low", "ready_to_paste": true}, {"filename": "04-titles-and-descriptions.csv", "type": "csv", "title": "Optimized Titles (<=60) & Meta Descriptions (<=127) for 18 priority URLs", "target": "WordPress SEO fields across 18 URLs", "impact": "High", "effort": "Low", "ready_to_paste": true}, {"filename": "05-openresty-nginx-config.conf", "type": "conf", "title": "OpenResty/Nginx config: .ZTK headers, CSP Report-Only, HSTS, COOP, Brotli, Cache", "target": "OpenResty vhost config", "impact": "High", "effort": "Low", "ready_to_paste": true}, {"filename": "06-wordpress-a11y-cwv-fixes.md", "type": "md", "title": "WordPress plugin fixes: chat label, MAX href, 51 alt, 223 dims, 34 videos, 516KB DOM", "target": "Custom MKR WordPress plugins", "impact": "High", "effort": "Medium", "ready_to_paste": true}, {"filename": "README.md", "type": "md", "title": "Fix Kit deployment guide, TO CONFIRM gate & verification commands", "target": "Owner & developer checklist", "impact": "Medium", "effort": "Low", "ready_to_paste": false}]}, "supplementary": {"backlinks": {"status": "Unmeasured (no Bing/DataForSEO/Common Crawl backlink credentials configured)"}, "sxo": {"summary": "Отличная продуктовая инженерия (живые тренажёры мультиметров, офлайн-приложение Android, честный тест с Fluke, 0 горизонтального скролла на мобильных, 0 ошибок консоли). Главные барьеры SXO: пустая главная-роутер без MKR Drive, 516 КБ / 4 734 DOM на инструкции, 5 прерываемых видеозапросов на /fwd-1/ и незаполненная кнопка MAX."}, "visual_mobile": {"seomator_mobile_score": 93, "seomator_crawl_score": 89, "seomator_html_cwv_crawl_score": 90, "playwright_cwv": {"home_desktop": {"ttfb_ms": 188, "fcp_ms": 3396, "lcp_ms": 3504, "cls": 0.0003, "dom": 284, "transfer_kb": 317}, "home_mobile": {"ttfb_ms": 145, "fcp_ms": 468, "lcp_ms": 468, "cls": 0.0, "dom": 284, "transfer_kb": 210}, "mk_m6_mobile": {"ttfb_ms": 144, "fcp_ms": 984, "lcp_ms": 1200, "cls": 0.0, "dom": 2398, "transfer_kb": 1463}, "fwd_1_mobile": {"ttfb_ms": 148, "fcp_ms": 1300, "lcp_ms": 1300, "cls": 0.0, "dom": 952, "transfer_kb": 1125}, "manual_mobile": {"ttfb_ms": 114, "fcp_ms": 956, "lcp_ms": 1048, "cls": 0.0, "dom": 4734, "transfer_kb": 579}, "drive_mobile": {"ttfb_ms": 249, "fcp_ms": 968, "lcp_ms": 968, "cls": 0.0, "dom": 1205, "transfer_kb": 523}, "inp": null}, "screenshots_note": "Реальные скриншоты desktop (1440px) и mobile (390px) сняты и проанализированы (analyze_visual.py): horizontal_scroll=false, touch_targets_ok=true, base_size=17px, но h1_visible=false на первом экране."}}, "limitations": ["Встроенный браузерный модуль CWV внутри SEOmator на Windows не измерил метрики cwv-* (91 notMeasured на мобильном прогоне и таймаут после 15 страниц при крауле с --cwv); все реальные CWV (LCP, FCP, CLS, TTFB, DOM, перенос байт, отсутствие горизонтального скролла) измерены напрямую в живом Playwright Chromium на 5 ключевых шаблонах (desktop 1440px + mobile 390px).", "Реальный полевой INP (Interaction to Next Paint) требует данных реальных пользователей (CrUX / RUM) и не может быть измерен в лабораторном прогоне (указан как null).", "Нет подключённых API-ключей GSC, GA4, PSI и DataForSEO: частотности запросов, точные позиции и ссылочный профиль не измерялись и не синтезировались.", "Ссылки на https://www.youtube.com/@MKR.technic (domain does not resolve) и https://t.me/MKR_tg (timeout) в SEOmator являются сетевым ограничением локальной среды аудита, а не битыми ссылками сайта — исключены из списка ошибок сайта.", "В текущей рабочей папке отсутствует исходный код WordPress-сайта mkr-tech.ru; правки подготовлены в виде готовых файлов Fix Kit под выявленный стек (WordPress + кастомные плагины mkr-* + OpenResty/Nginx)."], "recheck": {"target_date": "2027-01-28", "checks": ["curl -sI на .ZTK: подтвердить Content-Type: application/octet-stream, Content-Disposition: attachment и X-Robots-Tag: noindex, nofollow.", "Повторный seomator audit https://mkr-tech.ru --crawl -m 50: убедиться, что 11 .ZTK исчезли из обхода (32 HTML-страницы), а общая оценка выросла с 89 (B) до 95+ (A).", "Google Rich Results Test на /mk-m7/, /kak-polzovatsya-multimetrom/ и главной: 0 ошибок Product, TechArticle, Organization и WebSite.", "Повторный замер Playwright на главной (desktop cold LCP <= 1.8s) и /kak-polzovatsya-multimetrom/ (HTML < 200 КБ, DOM < 1 500 узлов).", "Повторный 6-запросный GEO Grounding Check: контроль появления MKR по небрендовым категорийным запросам диспоузеров и True RMS мультиметров."]}, "action_plan": {"phases": [{"name": "Phase 1: Critical Technical, Schema & Crawl Quick Wins", "timeframe": "Дни 1-2", "items": ["Настроить OpenResty для .ZTK и .apk (application/octet-stream, attachment, X-Robots-Tag: noindex) — немедленно снимет 33 критических ошибки обхода", "Обновить /robots.txt по RFC 9309 (повторить Disallow в группах ИИ-ботов, добавить Claude-SearchBot, закрыть /*.ZTK$) и поправить 3 ссылки в /llms.txt + <link rel='llms'>", "Исправить Product JSON-LD на /mk-m7/ (добавить Offer) и TechArticle.about на /kak-polzovatsya-multimetrom/ (заменить Product на Thing + синхронизировать dateModified)", "Устранить 3 сквозных бага на 29/29 страницах: <label> на mkr-chat-input, убрать пустой <a aria-label='MAX'> без href, заменить <a href='#'>Настройки cookies<\/a> на <button> и убрать <img src=''> на mk-m4..m7"]}, {"name": "Phase 2: Homepage SEO/GEO, Meta-Tags & Security Hardening", "timeframe": "Дни 3-7", "items": ["Добавить на главную ниже 1-го экрана SEO/GEO-блок (~340 слов, H2/H3, сравнительную таблицу, антиконтрафакт) и вывести MKR Drive в главный роутер + сделать H1 видимым", "Внедрить 18 оптимизированных пар Title (<=60 симв.) и Description (<=127 симв., без обрывов «…») из 04-titles-and-descriptions.csv", "Перелинковать 7 слабо связанных статей блога (сейчас 1–2 входящих ссылки) с товарных карточек и главной", "Внедрить обогащённый JSON-LD Organization+WebSite (logo, address, contactPoint, SearchAction) и поля Offer (itemCondition, priceValidUntil, returnPolicy)", "Включить в OpenResty CSP Report-Only (затем enforcing), COOP, HSTS includeSubDomains (после проверки поддоменов), Brotli, HTTP/2 и Cache-Control + проверить php -v (CVE-2026-109618/109619)"]}, {"name": "Phase 3: Performance, DOM, Media & Accessibility Polish", "timeframe": "Недели 2-3", "items": ["Оптимизировать /kak-polzovatsya-multimetrom/ (516.5 КБ HTML, 4 734 DOM -> ~140 КБ и ~1 200 DOM за счёт ленивого монтирования вкладок MK-M7/M5/M4) и вынести 23.4 КБ общего inline CSS в кэшируемый файл", "Ускорить LCP (перевести hero-фоны на <img fetchpriority='high'> или preload), вынести 75.8 КБ inline SVG с /o-kompanii/ во внешний файл", "Поставить preload='none' + poster на 17 видео (уберёт 5 прерываемых запросов MP4 на /fwd-1/) и добавить WebVTT-субтитры к ключевым роликам", "Заполнить 51 пропущенный alt, проставить width/height на 223 изображениях, снять lazy с 1-го экрана, обновить og:image до 1200×630 и добавить inert на скрытые вкладки"]}, {"name": "Phase 4: Non-Branded Category SEO/GEO & 30-Day Recheck", "timeframe": "Недели 3-6 (речек 2027-01-28)", "items": ["Добавить именное авторство (Person) в 10 статей блога и расширить /kontakty/ H2-структурой", "Выпустить 2 сравнительных гайда для категорийного спроса (диспоузеры MKR vs Bone Crusher/Bort/Omoikiri; True RMS мультиметры vs UNI-T/Habotest/КВТ) и посев независимых инженерных обзоров (iXBT, Habr, Drive2)", "Подключить GSC, Яндекс.Вебмастер и IndexNow для отслеживания полевого CrUX INP и провести контрольный речек 28.01.2027"]}]}, "artifacts": {"findings_dir": "raw/", "screenshots_dir": "screenshots/", "fixes_dir": "fixes/"}}, "seomatorCats": [["Social", 65, 88, 88, 73, 97, "Бинарные .ZTK без OG-тегов (главная причина 65); на HTML — og:image 2.33:1 и 900×900 вместо 1200×630, нет og:url на 3 стр. политики"], ["Performance", 76, 72, 88, 48, 272, "516.5 КБ HTML и 4 734 DOM на инструкции, 2 398 DOM на /mk-m6/, 5–7 внешних CSS + 23.4 КБ дубля inline CSS, нет Brotli и Cache-Control"], ["AI / GEO Readiness", 78, 89, 71, 24, 209, "Отличный /llms.txt (11.8 КБ), но на главной нет H2/таблиц (39 слов), нет <link rel='llms'> и 11 .ZTK роняют crawl-оценку"], ["Images", 84, 78, 86, 0, 182, "51/353 картинок без alt (14.4%), 223/353 без width/height (63.2%), 2 фото 1-го экрана с lazy, пустой <img src=''> на mk-m4..m7"], ["E-E-A-T", 82, 81, 82, 0, 200, "Прозрачные ИП/ИНН/ОГРНИП/Тольятти и ЕАЭС, но в 10 статьях нет именных авторов (Person); на главной SEOmator не узнаёт русский /o-kompanii/"], ["Core SEO", 86, 100, 100, 99, 63, "На HTML-страницах 0 дублей и 100/100; падение до 86 в полном обходе полностью вызвано 11 бинарными .ZTK без title/h1/canonical"], ["Content", 86, 90, 79, 91, 116, "На главной 39 слов (text/HTML 2.5%), 28/29 Title >60 симв. (до 121), 16/29 Desc >155 (4 обрываются «…»), + mojibake от .ZTK"], ["Mobile", 86, 83, 100, 25, 11, "Живой Playwright (390px) подтвердил 0 горизонтального скролла на всех 5 шаблонах (ovfX=False); предупреждение SEOmator — статический CSS-паттерн"], ["Accessibility", 87, 84, 89, 61, 166, "Поле чата #mkr-chat-input без <label> на 29/29 стр., 34/34 видео без субтитров, aria-hidden focusable в инструкции/блоге, нет skip-link"], ["Structured Data", 87, 88, 90, 16, 135, "Критично: Product без offers на /mk-m7/ и 4 вложенных Product без image/offers в TechArticle.about на инструкции; Organization без logo/address"], ["Security", 90, 90, 90, 43, 172, "CSP без default-src/script-src/object-src (critical на 43/43), HSTS без includeSubDomains, нет COOP; TLS 1.3 и 0 cookies на главной — отлично"], ["HTML Validation", 91, 100, 100, 34, 0, "На всех HTML-страницах валидная структура, кроме >500 КБ на инструкции (516.5 КБ) и 11 бинарных .ZTK без doctype/charset"], ["Technical SEO", 96, 97, 97, 22, 43, "Чистые 301/404 и sitemap; замечания: GET-форма чата на 29/29 стр. и .ZTK без Content-Type"], ["Links", 97, 96, 97, 0, 145, "0 битых внутренних ссылок; на 29/29 стр. пустой <a aria-label='MAX'> и <a href='#'>Настройки cookies<\/a>; YouTube/TG — локальный DNS/таймаут"], ["Crawlability", 98, 98, 100, 0, 55, "29/29 URL sitemap отдают 200 OK; дрейф дат lastmod vs TechArticle dateModified на странице инструкции"], ["URL Structure", 98, 100, 100, 0, 24, "100% чистые ЧПУ со слешем на HTML-страницах; верхний регистр только в именах прошивок .ZTK"], ["Internationalization", 98, 100, 100, 0, 0, "Корректный lang='ru-RU' на всех 32 HTML-страницах (11 провалов — только бинарные .ZTK)"], ["JavaScript Rendering", 100, 100, 100, 0, 0, "Чистый SSR (js_gap=false), 0 ошибок консоли во всех 10 живых прогонах Playwright"], ["Redirects", 100, 100, 100, 0, 0, "Одношаговые 301 HTTP→HTTPS, www→non-www и /sitemap.xml→/wp-sitemap.xml"], ["Legal Compliance", 100, 100, 100, 0, 0, "Присутствует баннер согласия cookie, /privacy-policy/, /personal-data-consent/ и /app-privacy/"]], "findings": [{"id": "F01", "sev": "critical", "cat": "Техническое SEO", "scope": "11 файлов .ZTK (из 43 URL обхода)", "title": "11 бинарных прошивок осциллографов (.ZTK) отдаются без Content-Type и индексируются как HTML", "plain": "На страницах осциллографов лежат 11 файлов прошивок весом по 700 КБ – 1.2 МБ. Сервер не говорит поисковикам, что это бинарный файл для скачивания — роботы скачивают 8 МБ прошивок и пытаются прочитать их как обычные веб-страницы, получая десятки «ошибок».", "facts": "curl -sI https://mkr-tech.ru/.../MKR-MK-O2-FW-V1.6.12.ZTK возвращает HTTP 200 OK (701 320 байт) вообще БЕЗ Content-Type, БЕЗ Content-Disposition и БЕЗ X-Robots-Tag. В 43-страничном крауле SEOmator эти 11 .ZTK создали 33 из 50 критических правил (core-title-present, content-mojibake, htmlval-missing-doctype и др.).", "fix": "Добавить 4 строки location ~* \\.ztk$ в OpenResty (default_type application/octet-stream, Content-Disposition: attachment, X-Robots-Tag: noindex, nofollow) и Disallow: /*.ZTK$ в robots.txt (готово в Fix Kit).", "verify": "curl -sI на .ZTK возвращает application/octet-stream + X-Robots-Tag: noindex; повторный обход SEOmator видит 32 HTML-страницы вместо 43."}, {"id": "F02", "sev": "critical", "cat": "Контент и GEO", "scope": "Главная страница (/)", "title": "Главная страница — ультра-тонкий роутер (39 слов, 0 H2/таблиц, скрыт H1, нет MKR Drive)", "plain": "Главная выглядит как красивая заставка с двумя кнопками («Измельчители» и «Мультиметры»), но текста на ней почти нет, подзаголовков и таблиц нет, заголовок H1 не виден на первом экране, а третье направление — доводчики MKR Drive — вообще не показано в герое.", "facts": "Видимый текст: 39–45 слов (text/HTML 2.5% при 57.7 КБ HTML); headingLevels=[1] (0 H2/H3), 0 списков/таблиц (SEOmator geo-content-structure critical 2/4); analyze_visual.py: h1_visible=false; MKR Drive указан в <title> и <h1>, но отсутствует в 2-колоночном визуальном роутере.", "fix": "Сохранив чистый первый экран, вывести MKR Drive и видимый H1, а ниже первого экрана добавить готовый инженерный SEO/GEO-блок (~340 слов, H2/H3, таблицу 8 моделей, антиконтрафакт и перелинковку из Fix Kit).", "verify": "SEOmator content-word-count >= 300, geo-content-structure = 4/4, analyze_visual.py h1_visible = true."}, {"id": "F03", "sev": "critical", "cat": "Микроразметка", "scope": "/mk-m7/ и /kak-polzovatsya-multimetrom/", "title": "Критические ошибки Schema.org Product на /mk-m7/ и на странице инструкции мультиметра", "plain": "У новинки MK-M7 в микроразметке товара нет цены/статуса предложения (Google отклоняет такую карточку). А на странице инструкции внутрь статьи встроены 4 «товара» без фото и цены, но со звёздочками рейтинга 4.9, которых нет в тексте страницы.", "facts": "/mk-m7/: Product без offers, review и aggregateRating (SEOmator schema-product critical). /kak-polzovatsya-multimetrom/: в TechArticle.about вложены 4 Product без image/offers + невидимые ratingValue 4.9 (schema-rating-scope warning) + dateModified 2026-07-29 расходится с sitemap lastmod 2026-12-24.", "fix": "На /mk-m7/ добавить Offer (PreOrder или InStock после подтверждения цены); на инструкции заменить Product в TechArticle.about на чистые Thing-ссылки, добавить image и обновить dateModified (готовый JSON-LD в Fix Kit).", "verify": "Google Rich Results Test показывает 0 ошибок на обеих страницах; SEOmator schema-product = 0 failures."}, {"id": "F04", "sev": "critical", "cat": "Скорость и DOM", "scope": "/kak-polzovatsya-multimetrom/ и /mk-m6/", "title": "Перегруженный HTML 516.5 КБ и 4 734 DOM-узла на странице интерактивной инструкции", "plain": "Страница «Как пользоваться мультиметром» весит полмегабайта голого HTML-кода и содержит почти 5 000 элементов, потому что одновременно загружает в код сразу все 4 интерактивных тренажёра (MK-M4, M5, M6 и M7). На слабых телефонах это замедляет отклик интерфейса (INP).", "facts": "/kak-polzovatsya-multimetrom/: 516.5 КБ сырого HTML (превышает порог 500 КБ htmlval-size-limit), 4 734 DOM-узла в Playwright (блок mi-console = 203.5 КБ, 4 блока mi-model по 34–57 КБ). На /mk-m6/: 2 398 DOM-узлов и 1.46 МБ transfer. На /o-kompanii/: 75.8 КБ inline SVG.", "fix": "Рендерить в первичном HTML только активный симулятор MK-M6 + полные текстовые таблицы всех 4 моделей (для индексации), а интерактивный DOM для MK-M7/M5/M4 монтировать лениво при клике вкладки (HTML упадёт до ~140 КБ, DOM до ~1 200).", "verify": "HTML /kak-polzovatsya-multimetrom/ < 200 КБ, DOM < 1 500; SEOmator htmlval-size-limit и perf-page-weight = pass."}, {"id": "F05", "sev": "high", "cat": "Техническое SEO", "scope": "/robots.txt (весь сайт)", "title": "Утечка служебных путей в robots.txt: 9 ИИ-ботов игнорируют Disallow по RFC 9309", "plain": "В robots.txt для 9 ИИ-ботов (GPTBot, ClaudeBot, PerplexityBot и др.) написали только «Allow: /», рассчитывая, что запреты на админку и поиск подтянутся из общей секции. По стандарту RFC 9309 это так не работает — ИИ-ботам сейчас открыты /wp-admin/, /wp-login.php и /?s=.", "facts": "Именованные группы GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot, Google-Extended, YandexAdditional, Applebot-Extended не содержат ни одного Disallow. Группа Claude-SearchBot вообще не выделена явно.", "fix": "Заменить /robots.txt на готовую версию из Fix Kit (все Disallow, включая /*.ZTK$, повторены в блоке ИИ-ботов + добавлен Claude-SearchBot).", "verify": "Тест парсером RFC 9309: для GPTBot и ClaudeBot /wp-admin/ и /?s= = Disallowed, / и /llms.txt = Allowed."}, {"id": "F06", "sev": "high", "cat": "Безопасность", "scope": "43/43 URL (OpenResty)", "title": "Слабый Content-Security-Policy (нет script-src/default-src), неполный HSTS и нет COOP", "plain": "На сайте включён заголовок безопасности CSP, но он не ограничивает загрузку чужих скриптов — защита от XSS фактически не работает. Также не хватает заголовка COOP и флага includeSubDomains в HSTS.", "facts": "Текущий CSP: frame-ancestors 'self'; form-action 'self'; base-uri 'self'; upgrade-insecure-requests (SEOmator security-csp-xss: critical на 43/43 URL). HSTS: max-age=31536000 (без includeSubDomains). COOP отсутствует. PHP-версия скрыта (требует проверки php -v по CVE-2026-109618/109619).", "fix": "Включить Content-Security-Policy-Report-Only из Fix Kit на 3–7 дней (проверить консоль Метрики/чата/карт), затем перевести в enforcing; добавить COOP и includeSubDomains (после проверки поддоменов); проверить php -v.", "verify": "transport_check.py = 0 findings; SEOmator security-csp-xss = pass."}, {"id": "F07", "sev": "high", "cat": "Доступность и HTML", "scope": "29/29 страниц (сквозной шаблон)", "title": "Сквозные дефекты на всех 29 страницах: чат без label, пустой <a> MAX, href='#' и GET-форма", "plain": "В общей шапке, футере и виджете чата на каждой странице сайта повторяются 4 мелкие ошибки кода: у поля ввода чата нет подписи для скринридеров, иконка мессенджера MAX выведена как пустая ссылка без адреса, кнопка настроек cookies сделана через href='#', а в скрытых вкладках остались фокусируемые элементы.", "facts": "29/29 страниц: <textarea id='mkr-chat-input'> без <label>/aria-label (SEOmator a11y-form-labels critical), <a aria-label='MAX'> без атрибута href (29 пустых ссылок), <a href='#'>Настройки cookies<\/a> (links-invalid), GET-форма чата; на инструкции и в блоге — a11y-aria-hidden-focusable critical.", "fix": "Добавить <label class='screen-reader-text' for='mkr-chat-input'> + aria-label, убрать или перевести на <span> иконку MAX до запуска ссылки, сделать Настройки cookies тегом <button type='button'>, добавить inert на скрытые вкладки и skip-link.", "verify": "SEOmator a11y-form-labels = 0, a11y-aria-hidden-focusable = 0, links-invalid = 0, content-broken-html = 0."}, {"id": "F08", "sev": "high", "cat": "On-Page и Мета-теги", "scope": "28/29 Title и 16/29 Description", "title": "Слишком длинные Title (до 121 симв.) и обрезанные на полуслове «…» описания 4 статей", "plain": "Почти на всех страницах заголовки для поиска длиннее 60 символов — Google и Яндекс обрезают их концовку. А у 4 полезных статей блога описание в коде обрывается прямо посередине слова («где п…», «объясняем, к…»), что снижает кликабельность (CTR).", "facts": "28/29 Title > 60 симв. (антилидеры: kak-vybrat-multimetr-gid 121 симв., izmelchitel-...-neobhodimost 103, garantirovannyj-srok-sluzhby-10-let 96, izmelchiteli 83). 16/29 Description > 155 симв. (до 228 симв., >920px на главной 1036px); у 4 статей WordPress-анонс оборван «…».", "fix": "Внедрить 18 готовых пар Title (<=60 симв.) и Description (114–127 симв.) из таблицы 04-titles-and-descriptions.csv в Fix Kit.", "verify": "SEOmator content-title-pixel-width = 0, content-description-pixel-width = 0, core-title-length = 0."}, {"id": "F09", "sev": "high", "cat": "Скорость и CWV", "scope": "Главная + /fwd-1/ + OpenResty", "title": "Холодный desktop LCP 3.50s, CSS-фоны на 1-м экране, 23.4 КБ дубля CSS и 5 MP4-запросов на /fwd-1/", "plain": "При первом открытии главная на компьютере отрисовывается за 3.5 секунды (норма — до 2.5 сек). Кроме того, на каждой странице в HTML дублируется 23 КБ одинаковых стилей, на сервере не включены Brotli и кэш, а на странице FWD-1 при старте сразу дёргаются 5 тяжёлых видеофайлов.", "facts": "Playwright desktop cold home: FCP 3 396 мс, LCP 3 504 мс; на 4/5 шаблонов LCP — CSS background-image без preload/fetchpriority; 23.4 КБ inline CSS на 29/29 стр. + 5–7 внешних CSS; на /fwd-1/ 5 MP4 (preload='metadata') дают ERR_ABORTED; нет HTML Cache-Control, Brotli и alt-svc.", "fix": "Включить Brotli, HTTP/2 и Cache-Control в OpenResty; вынести 23.4 КБ общего CSS в внешний файл; перевести hero-фоны на <img fetchpriority='high'> или preload; поставить preload='none' + poster на 17 видео.", "verify": "Повторный замер Playwright: desktop cold LCP <= 1.8s, 0 прерванных MP4-запросов на /fwd-1/, заголовок Content-Encoding: br."}, {"id": "F10", "sev": "high", "cat": "GEO / ИИ-поиск", "scope": "Категорийный спрос (0/2 запросов)", "title": "Нулевая видимость (0/2) по небрендовым категорийным запросам диспоузеров и мультиметров", "plain": "Когда человек уже знает бренд MKR — поиск и нейросети отвечают идеально и цитируют сайт (4 из 4 запросов). Но когда покупатель спрашивает «какой измельчитель или мультиметр True RMS выбрать» без названия бренда — ИИ называет Bone Crusher, Bort, UNI-T и Fluke, а MKR не попадает в подборки.", "facts": "6-запросный GEO Search & Entity Grounding Check (29.12.2026): брендовые/модельные запросы = 4/4 (100% точность цифр); небрендовые категорийные («лучший измельчитель пищевых отходов...», «лучший цифровой мультиметр True RMS...») = 0/2.", "fix": "Выпустить 2 честных инженерных сравнения против лидеров категорий (FWD-1 vs Bone Crusher/Bort/Omoikiri; MKR vs UNI-T/Habotest/КВТ) и организовать независимые обзоры на внешних площадках (iXBT, Habr, Drive2, YouTube).", "verify": "Контрольный GEO-тест через 30–60 дней: попадание MKR минимум в 1 из 2 небрендовых категорийных подборок."}, {"id": "F11", "sev": "high", "cat": "Изображения и Медиа", "scope": "29 страниц (353 фото, 34 видео)", "title": "51 фото без alt, 223 без размеров, пустой <img src=''> на 4 карточках и 34 видео без субтитров", "plain": "Каждая седьмая картинка не описана для поиска и скринридеров, у 63% не указаны размеры, на 4 карточках мультиметров в коде стоит пустой тег картинки лайтбокса, а ни у одного из 34 видео нет субтитров.", "facts": "Всего 353 <img>: 51 без alt (/profi/ 9, /izmelchiteli/ 8, /nash-blog/ 6, /fwd-1/ и /fwd-2/ по 5), 223 без width/height, 2 фото 1-го экрана с loading='lazy', <img alt='' class='m*-lb__img' src=''/> на mk-m4..m7; 34/34 <video> без <track kind='captions'> (a11y-video-captions critical).", "fix": "Заполнить alt (или aria-hidden='true' на декоративных иконках), проставить width/height, убрать атрибут src='' из HTML лайтбоксов, снять lazy с 1-го экрана и добавить WebVTT-субтитры к ключевым видео.", "verify": "Повторный скан 29 стр.: 0 empty src='', 0 контентных фото без alt, SEOmator a11y-video-captions = 0."}, {"id": "F12", "sev": "high", "cat": "Ссылки и Архитектура", "scope": "7 из 10 статей блога", "title": "Слабая внутренняя перелинковка статей блога (всего 1–2 входящих ссылки)", "plain": "Отличные экспертные статьи — включая практический тест MK-M5 рядом с Fluke и гид по выбору мультиметра — почти изолированы: на них ведёт всего по 1 ссылке со страницы /nash-blog/, а с товарных карточек на них никто не ссылается.", "facts": "По 1 входящей внутренней ссылке: mkr-mk-m5-vs-fluke-test, kak-vybrat-multimetr-gid, izmelchitel-pishchevyh-othodov-neobhodimost, mkr-m4-i-m5-dva-multimetra. По 2 ссылки: garantirovannyj-srok-sluzhby-10-let, pochemu-u-mkr-dva-kabineta-na-wildberries.", "fix": "Добавить контекстные перекрёстные ссылки на эти статьи с товарных страниц (/fwd-1/, /fwd-2/, /izmelchiteli/, /mk-m4..m6/, /profi/) и с нового блока главной страницы.", "verify": "У каждой из 10 статей блога >= 4 релевантных входящих внутренних ссылки из основного контента."}, {"id": "F13", "sev": "medium", "cat": "Микроразметка", "scope": "Главная, 6 товаров, 3 каталога, 12 FAQ", "title": "Неполные Organization/WebSite/Offer и статус 12 страниц с FAQPage (отключено Google в мае 2026)", "plain": "Карточку организации можно сделать намного сильнее для поисковых систем — добавить логотип, точный адрес в Тольятти, год основания 2023 и поиск по сайту. А на 12 страницах стоит разметка FAQPage: с мая 2026 Google отключил такие расширенные сниппеты для всех сайтов (удалять не нужно, но эффекта в выдаче она уже не даёт).", "facts": "Organization без logo, address, foundingDate, contactPoint; WebSite без SearchAction; 6 Offer без itemCondition, priceValidUntil и hasMerchantReturnPolicy (у mk-02 нет bestRating); /katalog/, /izmelchiteli/, /profi/ без ItemList; 12 страниц с FAQPage (Info).", "fix": "Обновить Organization+WebSite и дополнить Offer готовыми сниппетами из Fix Kit; добавить ItemList на 3 каталожных хаба.", "verify": "SEOmator schema-required-fields = 0 warnings, schema-website-search = pass."}, {"id": "F14", "sev": "medium", "cat": "Соцсети и E-E-A-T", "scope": "og:image + 10 статей + /kontakty/", "title": "Квадратные и вытянутые og:image, безличное авторство статей и тонкая страница /kontakty/", "plain": "При отправке ссылки на мультиметры или главную в Telegram и VK картинка превью обрезается (квадрат 900×900 или узкая полоса 2.33:1 вместо 1200×630). У статей блога не указан живой автор-инженер, а страница контактов не разбита подзаголовками H2.", "facts": "og:image: главная и /izmelchiteli/ 2.33:1, /fwd-1/ 2.16:1, mk-m4..m7 900×900; на 3 служебных страницах нет og:url; 10 статей подписаны Organization вместо Person; /kontakty/ — 0 H2 и ~65 слов основного текста.", "fix": "Подготовить og:image 1200×630 для главной и товаров; добавить og:url на страницы политики; после подтверждения владельца добавить авторство Person в блог и H2-структуру на /kontakty/.", "verify": "SEOmator social-og-image-reachable = pass, social-og-url-canonical = pass."}, {"id": "F15", "sev": "low", "cat": "GEO / ИИ-поиск", "scope": "/llms.txt и <head>", "title": "Гигиена формата /llms.txt (3 голых URL) и отсутствие <link rel='llms'> в <head>", "plain": "Сам файл /llms.txt написан отлично и уже помогает нейросетям точно цитировать MKR, но в разделе про Android-приложение три ссылки вставлены обычным текстом вместо Markdown, а в шапке HTML нет тега-подсказки для автообнаружения файла.", "facts": "agentic_check.py: llms.txt Lighthouse PASS (11 959 байт), но 3 предупреждения malformed-link в строках 66–68; SEOmator geo-llms-txt не видит <link rel='llms' href='/llms.txt'>.", "fix": "Оформить 3 ссылки в /llms.txt как [название](url) и добавить <link rel='llms' href='https://mkr-tech.ru/llms.txt'> в wp_head (готово в Fix Kit).", "verify": "agentic_check.py = 0 malformed-link; SEOmator geo-llms-txt = pass."}], "cwv": [{"slug": "home", "url": "https://mkr-tech.ru/", "device": "desktop", "status": 200, "wall_ms": 4833, "metrics": {"ttfb_ms": 188, "dcl_ms": 3283, "load_ms": 3283, "transfer_bytes": 14921, "lcp_ms": 3504, "lcp_el": "A.mkr-choice mkr-choice--home", "fcp_ms": 3396, "cls": 0.0003, "dom_nodes": 284, "scroll_overflow_x": false, "scroll_w": 1440, "inner_w": 1440, "h1_text": "MKR (МКР) — измельчители пищевых отходов, мультиметры и доводчики дверей", "title": "MKR (МКР) — официальный сайт: измельчители, мультиметры и доводчики", "broken_imgs": 0, "empty_src_imgs": 0, "resources_count": 16, "resources_transfer_kb": 317}, "console_errors": [], "failed_reqs": [], "req_count": 18}, {"slug": "mk-m6", "url": "https://mkr-tech.ru/mk-m6/", "device": "desktop", "status": 200, "wall_ms": 2964, "metrics": {"ttfb_ms": 213, "dcl_ms": 1104, "load_ms": 1453, "transfer_bytes": 36415, "lcp_ms": 1316, "lcp_el": "SPAN.m6-hero__bg", "fcp_ms": 1316, "cls": 0, "dom_nodes": 2398, "scroll_overflow_x": false, "scroll_w": 1440, "inner_w": 1440, "h1_text": "MK-M6: мультиметр с True RMS, LCR и микротоками", "title": "Цифровой мультиметр MK-M6 с True RMS и прозвонкой — купить | MKR (МКР)", "broken_imgs": 1, "empty_src_imgs": 1, "resources_count": 36, "resources_transfer_kb": 1451}, "console_errors": [], "failed_reqs": [], "req_count": 38}, {"slug": "fwd-1", "url": "https://mkr-tech.ru/fwd-1/", "device": "desktop", "status": 200, "wall_ms": 3002, "metrics": {"ttfb_ms": 193, "dcl_ms": 859, "load_ms": 1483, "transfer_bytes": 28795, "lcp_ms": 1044, "lcp_el": "SPAN.fwd1-hero__bg", "fcp_ms": 1044, "cls": 0, "dom_nodes": 952, "scroll_overflow_x": false, "scroll_w": 1440, "inner_w": 1440, "h1_text": "Кухня без ведра и запахов", "title": "Измельчитель отходов MKR FWD-1 — 55 дБ, 560 Вт, кнопка без батареек", "broken_imgs": 1, "empty_src_imgs": 0, "resources_count": 41, "resources_transfer_kb": 1135}, "console_errors": [], "failed_reqs": [{"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/shum-test.mp4?v=1787053003", "err": "net::ERR_ABORTED"}, {"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/neobhodimost.mp4?v=1787053003", "err": "net::ERR_ABORTED"}, {"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/zhena.mp4?v=1787053003", "err": "net::ERR_ABORTED"}, {"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/prezentaciya.mp4?v=1787053003", "err": "net::ERR_ABORTED"}, {"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/rabota.mp4?v=1787053003", "err": "net::ERR_ABORTED"}], "req_count": 43}, {"slug": "kak-polzovatsya-multimetrom", "url": "https://mkr-tech.ru/kak-polzovatsya-multimetrom/", "device": "desktop", "status": 200, "wall_ms": 2437, "metrics": {"ttfb_ms": 177, "dcl_ms": 907, "load_ms": 909, "transfer_bytes": 71647, "lcp_ms": 1032, "lcp_el": "IMG:tent/plugins/mkr-m6-instrukciya/assets/img/m6.webp.mi-stage__base", "fcp_ms": 868, "cls": 0.0002, "dom_nodes": 4734, "scroll_overflow_x": false, "scroll_w": 1440, "inner_w": 1440, "h1_text": "Как пользоваться мультиметром", "title": "Как пользоваться мультиметром: расшифровка 0L, DC, Гц и куда вставить щупы", "broken_imgs": 3, "empty_src_imgs": 0, "resources_count": 24, "resources_transfer_kb": 633}, "console_errors": [], "failed_reqs": [], "req_count": 26}, {"slug": "dovodchiki-dverey", "url": "https://mkr-tech.ru/dovodchiki-dverey/", "device": "desktop", "status": 200, "wall_ms": 2334, "metrics": {"ttfb_ms": 215, "dcl_ms": 678, "load_ms": 818, "transfer_bytes": 26674, "lcp_ms": 800, "lcp_el": "SPAN.drv-hero__bg", "fcp_ms": 800, "cls": 0, "dom_nodes": 1205, "scroll_overflow_x": false, "scroll_w": 1440, "inner_w": 1440, "h1_text": "Доводчики дверей на авто: прикройте — дверь закроется сама", "title": "Доводчики дверей на авто: Audi, VW, Skoda, BMW | MKR Drive (МКР)", "broken_imgs": 7, "empty_src_imgs": 0, "resources_count": 28, "resources_transfer_kb": 751}, "console_errors": [], "failed_reqs": [], "req_count": 30}, {"slug": "home", "url": "https://mkr-tech.ru/", "device": "mobile", "status": 200, "wall_ms": 1952, "metrics": {"ttfb_ms": 145, "dcl_ms": 437, "load_ms": 438, "transfer_bytes": 14921, "lcp_ms": 468, "lcp_el": "A.mkr-choice mkr-choice--home", "fcp_ms": 468, "cls": 0, "dom_nodes": 284, "scroll_overflow_x": false, "scroll_w": 390, "inner_w": 390, "h1_text": "MKR (МКР) — измельчители пищевых отходов, мультиметры и доводчики дверей", "title": "MKR (МКР) — официальный сайт: измельчители, мультиметры и доводчики", "broken_imgs": 0, "empty_src_imgs": 0, "resources_count": 15, "resources_transfer_kb": 210}, "console_errors": [], "failed_reqs": [], "req_count": 17}, {"slug": "mk-m6", "url": "https://mkr-tech.ru/mk-m6/", "device": "mobile", "status": 200, "wall_ms": 2475, "metrics": {"ttfb_ms": 144, "dcl_ms": 709, "load_ms": 949, "transfer_bytes": 36415, "lcp_ms": 1200, "lcp_el": "IMG:-content/plugins/mkr-m6-landing/assets/img/m6.webp.m6-dev__base", "fcp_ms": 984, "cls": 0, "dom_nodes": 2398, "scroll_overflow_x": false, "scroll_w": 390, "inner_w": 390, "h1_text": "MK-M6: мультиметр с True RMS, LCR и микротоками", "title": "Цифровой мультиметр MK-M6 с True RMS и прозвонкой — купить | MKR (МКР)", "broken_imgs": 1, "empty_src_imgs": 1, "resources_count": 36, "resources_transfer_kb": 1463}, "console_errors": [], "failed_reqs": [], "req_count": 38}, {"slug": "fwd-1", "url": "https://mkr-tech.ru/fwd-1/", "device": "mobile", "status": 200, "wall_ms": 3178, "metrics": {"ttfb_ms": 148, "dcl_ms": 1044, "load_ms": 1647, "transfer_bytes": 28795, "lcp_ms": 1300, "lcp_el": "SPAN.fwd1-hero__bg", "fcp_ms": 1300, "cls": 0, "dom_nodes": 952, "scroll_overflow_x": false, "scroll_w": 390, "inner_w": 390, "h1_text": "Кухня без ведра и запахов", "title": "Измельчитель отходов MKR FWD-1 — 55 дБ, 560 Вт, кнопка без батареек", "broken_imgs": 1, "empty_src_imgs": 0, "resources_count": 41, "resources_transfer_kb": 1125}, "console_errors": [], "failed_reqs": [{"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/shum-test.mp4?v=1787053003", "err": "net::ERR_ABORTED"}, {"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/rabota.mp4?v=1787053003", "err": "net::ERR_ABORTED"}, {"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/prezentaciya.mp4?v=1787053003", "err": "net::ERR_ABORTED"}, {"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/neobhodimost.mp4?v=1787053003", "err": "net::ERR_ABORTED"}, {"url": "https://mkr-tech.ru/wp-content/uploads/mkr-fwd1-video/zhena.mp4?v=1787053003", "err": "net::ERR_ABORTED"}], "req_count": 43}, {"slug": "kak-polzovatsya-multimetrom", "url": "https://mkr-tech.ru/kak-polzovatsya-multimetrom/", "device": "mobile", "status": 200, "wall_ms": 2323, "metrics": {"ttfb_ms": 114, "dcl_ms": 796, "load_ms": 799, "transfer_bytes": 71647, "lcp_ms": 1048, "lcp_el": "IMG:tent/plugins/mkr-m6-instrukciya/assets/img/m6.webp.mi-stage__base", "fcp_ms": 956, "cls": 0, "dom_nodes": 4734, "scroll_overflow_x": false, "scroll_w": 390, "inner_w": 390, "h1_text": "Как пользоваться мультиметром", "title": "Как пользоваться мультиметром: расшифровка 0L, DC, Гц и куда вставить щупы", "broken_imgs": 4, "empty_src_imgs": 0, "resources_count": 23, "resources_transfer_kb": 579}, "console_errors": [], "failed_reqs": [], "req_count": 25}, {"slug": "dovodchiki-dverey", "url": "https://mkr-tech.ru/dovodchiki-dverey/", "device": "mobile", "status": 200, "wall_ms": 2515, "metrics": {"ttfb_ms": 249, "dcl_ms": 756, "load_ms": 1002, "transfer_bytes": 26674, "lcp_ms": 968, "lcp_el": "SPAN.drv-hero__bg", "fcp_ms": 968, "cls": 0, "dom_nodes": 1205, "scroll_overflow_x": false, "scroll_w": 390, "inner_w": 390, "h1_text": "Доводчики дверей на авто: прикройте — дверь закроется сама", "title": "Доводчики дверей на авто: Audi, VW, Skoda, BMW | MKR Drive (МКР)", "broken_imgs": 12, "empty_src_imgs": 0, "resources_count": 24, "resources_transfer_kb": 523}, "console_errors": [], "failed_reqs": [], "req_count": 26}], "pages": [{"slug": "/app/", "url": "https://mkr-tech.ru/app/", "kind": "Страница", "words": 845, "kb": 88.0, "tlen": 65, "dlen": 173, "title": "Приложение MKR для Android — интерактивная инструкция мультиметра", "h2": 6, "img": 14, "noAlt": 2, "noDim": 5, "inb": 111, "schemas": ["BreadcrumbList", "FAQPage", "Offer", "Organization", "SoftwareApplication"]}, {"slug": "/dlya-biznesa/", "url": "https://mkr-tech.ru/dlya-biznesa/", "kind": "Страница", "words": 2012, "kb": 125.1, "tlen": 70, "dlen": 149, "title": "Мультиметры MKR оптом от 48 шт. — безнал с НДС, КП за день | MKR (МКР)", "h2": 12, "img": 9, "noAlt": 0, "noDim": 2, "inb": 30, "schemas": ["BreadcrumbList", "FAQPage", "Organization"]}, {"slug": "/dovodchiki-dverey/", "url": "https://mkr-tech.ru/dovodchiki-dverey/", "kind": "Страница", "words": 2374, "kb": 147.6, "tlen": 64, "dlen": 157, "title": "Доводчики дверей на авто: Audi, VW, Skoda, BMW | MKR Drive (МКР)", "h2": 8, "img": 24, "noAlt": 0, "noDim": 2, "inb": 87, "schemas": ["BreadcrumbList", "FAQPage", "ItemList", "Organization", "VideoObject"]}, {"slug": "/fwd-1/", "url": "https://mkr-tech.ru/fwd-1/", "kind": "Страница", "words": 2373, "kb": 125.3, "tlen": 67, "dlen": 137, "title": "Измельчитель отходов MKR FWD-1 — 55 дБ, 560 Вт, кнопка без батареек", "h2": 16, "img": 13, "noAlt": 5, "noDim": 3, "inb": 33, "schemas": ["AggregateRating", "BreadcrumbList", "FAQPage", "Offer", "Organization", "Product"]}, {"slug": "/fwd-2/", "url": "https://mkr-tech.ru/fwd-2/", "kind": "Страница", "words": 2662, "kb": 129.3, "tlen": 67, "dlen": 122, "title": "Измельчитель отходов MKR FWD-2 — 560 Вт, пневмокнопка AirTap, 60 дБ", "h2": 16, "img": 13, "noAlt": 5, "noDim": 3, "inb": 30, "schemas": ["AggregateRating", "BreadcrumbList", "FAQPage", "Offer", "Organization", "Product"]}, {"slug": "/garantirovannyj-srok-sluzhby-10-let/", "url": "https://mkr-tech.ru/garantirovannyj-srok-sluzhby-10-let/", "kind": "Статья", "words": 1116, "kb": 80.6, "tlen": 96, "dlen": 159, "title": "Гарантированный срок службы 10 лет: что изменилось в гарантии на измельчители MKR и почему — MKR", "h2": 8, "img": 7, "noAlt": 0, "noDim": 5, "inb": 2, "schemas": ["Article", "BreadcrumbList", "Organization"]}, {"slug": "/garantiya/", "url": "https://mkr-tech.ru/garantiya/", "kind": "Страница", "words": 1099, "kb": 88.1, "tlen": 69, "dlen": 225, "title": "Гарантия и поддержка MKR (МКР) — сервис от бренда на весь срок службы", "h2": 9, "img": 2, "noAlt": 0, "noDim": 2, "inb": 145, "schemas": ["BreadcrumbList", "FAQPage", "Organization"]}, {"slug": "/", "url": "https://mkr-tech.ru/", "kind": "Страница", "words": 201, "kb": 57.7, "tlen": 67, "dlen": 142, "title": "MKR (МКР) — официальный сайт: измельчители, мультиметры и доводчики", "h2": 0, "img": 3, "noAlt": 1, "noDim": 3, "inb": 68, "schemas": ["Organization", "WebSite"]}, {"slug": "/izmelchitel-pishchevyh-othodov-neobhodimost/", "url": "https://mkr-tech.ru/izmelchitel-pishchevyh-othodov-neobhodimost/", "kind": "Статья", "words": 1055, "kb": 83.0, "tlen": 103, "dlen": 158, "title": "Измельчитель пищевых отходов — не роскошь из сериалов, а реальная необходимость современной кухни — MKR", "h2": 10, "img": 12, "noAlt": 0, "noDim": 10, "inb": 1, "schemas": ["Article", "BreadcrumbList", "Organization"]}, {"slug": "/izmelchiteli/", "url": "https://mkr-tech.ru/izmelchiteli/", "kind": "Страница", "words": 1671, "kb": 95.8, "tlen": 83, "dlen": 149, "title": "Измельчители пищевых отходов MKR — диспоузер с гарантированным сроком службы 10 лет", "h2": 12, "img": 16, "noAlt": 8, "noDim": 14, "inb": 66, "schemas": ["BreadcrumbList", "Organization"]}, {"slug": "/kak-polzovatsya-multimetrom/", "url": "https://mkr-tech.ru/kak-polzovatsya-multimetrom/", "kind": "Страница", "words": 12128, "kb": 516.5, "tlen": 74, "dlen": 152, "title": "Как пользоваться мультиметром: расшифровка 0L, DC, Гц и куда вставить щупы", "h2": 5, "img": 10, "noAlt": 4, "noDim": 5, "inb": 104, "schemas": ["AggregateRating", "BreadcrumbList", "FAQPage", "Organization", "Product", "TechArticle"]}, {"slug": "/kak-proverit-akkumulyator-i-prozvonit-provod-multimetrom/", "url": "https://mkr-tech.ru/kak-proverit-akkumulyator-i-prozvonit-provod-multimetrom/", "kind": "Статья", "words": 1204, "kb": 85.7, "tlen": 67, "dlen": 138, "title": "Как прозвонить провод, проверить розетку и аккумулятор мультиметром", "h2": 6, "img": 8, "noAlt": 0, "noDim": 5, "inb": 11, "schemas": ["Article", "BreadcrumbList", "Organization"]}, {"slug": "/kak-vybrat-multimetr-gid/", "url": "https://mkr-tech.ru/kak-vybrat-multimetr-gid/", "kind": "Статья", "words": 1088, "kb": 84.5, "tlen": 121, "dlen": 159, "title": "Как выбрать мультиметр и не пожалеть: честный, расширенный и практичный гид для тех, кто выбирает инструмент с умом — MKR", "h2": 10, "img": 13, "noAlt": 0, "noDim": 11, "inb": 1, "schemas": ["Article", "BreadcrumbList", "Organization"]}, {"slug": "/katalog/", "url": "https://mkr-tech.ru/katalog/", "kind": "Страница", "words": 946, "kb": 91.7, "tlen": 64, "dlen": 153, "title": "Каталог MKR (МКР) — измельчители, мультиметры и доводчики дверей", "h2": 3, "img": 15, "noAlt": 0, "noDim": 9, "inb": 105, "schemas": ["BreadcrumbList", "Organization"]}, {"slug": "/kontakty/", "url": "https://mkr-tech.ru/kontakty/", "kind": "Страница", "words": 253, "kb": 60.0, "tlen": 60, "dlen": 116, "title": "Контакты MKR (МКР) — Telegram, MAX, почта и адрес в Тольятти", "h2": 0, "img": 2, "noAlt": 0, "noDim": 2, "inb": 63, "schemas": ["BreadcrumbList", "Organization"]}, {"slug": "/mk-02/", "url": "https://mkr-tech.ru/mk-02/", "kind": "Страница", "words": 2430, "kb": 130.8, "tlen": 76, "dlen": 222, "title": "Осциллограф-мультиметр MK-02 — увидеть сигнал, а не только цифру | MKR (МКР)", "h2": 16, "img": 8, "noAlt": 0, "noDim": 2, "inb": 33, "schemas": ["AggregateRating", "BreadcrumbList", "FAQPage", "Offer", "Organization", "Product"]}, {"slug": "/mk-m4/", "url": "https://mkr-tech.ru/mk-m4/", "kind": "Страница", "words": 3788, "kb": 199.6, "tlen": 72, "dlen": 177, "title": "Мультиметр MK-M4 для дома и авто — прозвонка, NCV, термопара | MKR (МКР)", "h2": 17, "img": 16, "noAlt": 3, "noDim": 13, "inb": 46, "schemas": ["AggregateRating", "BreadcrumbList", "FAQPage", "Offer", "Organization", "Product"]}, {"slug": "/mk-m5/", "url": "https://mkr-tech.ru/mk-m5/", "kind": "Страница", "words": 3973, "kb": 206.0, "tlen": 77, "dlen": 190, "title": "Мультиметр MK-M5 — True RMS, автодиапазон, проверен рядом с Fluke | MKR (МКР)", "h2": 17, "img": 17, "noAlt": 3, "noDim": 14, "inb": 49, "schemas": ["AggregateRating", "BreadcrumbList", "FAQPage", "Offer", "Organization", "Product"]}, {"slug": "/mk-m6/", "url": "https://mkr-tech.ru/mk-m6/", "kind": "Страница", "words": 3669, "kb": 203.1, "tlen": 70, "dlen": 201, "title": "Цифровой мультиметр MK-M6 с True RMS и прозвонкой — купить | MKR (МКР)", "h2": 17, "img": 17, "noAlt": 3, "noDim": 13, "inb": 54, "schemas": ["AggregateRating", "BreadcrumbList", "FAQPage", "Offer", "Organization", "Product"]}, {"slug": "/mk-m7/", "url": "https://mkr-tech.ru/mk-m7/", "kind": "Страница", "words": 4364, "kb": 192.5, "tlen": 79, "dlen": 173, "title": "Автоматический мультиметр MK-M7 с большим экраном и Type-C — купить | MKR (МКР)", "h2": 15, "img": 14, "noAlt": 1, "noDim": 11, "inb": 38, "schemas": ["BreadcrumbList", "FAQPage", "Organization", "Product"]}, {"slug": "/mkr-m4-i-m5-dva-multimetra/", "url": "https://mkr-tech.ru/mkr-m4-i-m5-dva-multimetra/", "kind": "Статья", "words": 1384, "kb": 87.3, "tlen": 62, "dlen": 153, "title": "MKR MK-M4 или MK-M5 — в чём разница и какой мультиметр выбрать", "h2": 8, "img": 10, "noAlt": 0, "noDim": 7, "inb": 1, "schemas": ["Article", "BreadcrumbList", "Organization"]}, {"slug": "/mkr-mk-m5-vs-fluke-test/", "url": "https://mkr-tech.ru/mkr-mk-m5-vs-fluke-test/", "kind": "Статья", "words": 931, "kb": 83.5, "tlen": 80, "dlen": 159, "title": "Проверили возможности MKR MK-M5 рядом с Fluke: спокойный практический тест — MKR", "h2": 3, "img": 33, "noAlt": 1, "noDim": 31, "inb": 1, "schemas": ["Article", "BreadcrumbList", "Organization"]}, {"slug": "/nash-blog/", "url": "https://mkr-tech.ru/nash-blog/", "kind": "Страница", "words": 704, "kb": 81.2, "tlen": 77, "dlen": 196, "title": "Блог MKR (МКР) — как пользоваться мультиметром и выбрать измельчитель отходов", "h2": 4, "img": 18, "noAlt": 6, "noDim": 12, "inb": 79, "schemas": ["BreadcrumbList", "Organization"]}, {"slug": "/o-kompanii/", "url": "https://mkr-tech.ru/o-kompanii/", "kind": "Страница", "words": 635, "kb": 145.0, "tlen": 63, "dlen": 228, "title": "О компании MKR (МКР) — измерительные приборы и техника для дома", "h2": 7, "img": 2, "noAlt": 0, "noDim": 2, "inb": 68, "schemas": ["BreadcrumbList", "Organization"]}, {"slug": "/pochemu-u-mkr-dva-kabineta-na-wildberries/", "url": "https://mkr-tech.ru/pochemu-u-mkr-dva-kabineta-na-wildberries/", "kind": "Статья", "words": 1096, "kb": 91.9, "tlen": 64, "dlen": 197, "title": "Два кабинета MKR (МКР) на Wildberries: где тот же прибор дешевле", "h2": 6, "img": 11, "noAlt": 0, "noDim": 5, "inb": 2, "schemas": ["Article", "BreadcrumbList", "Organization"]}, {"slug": "/profi/", "url": "https://mkr-tech.ru/profi/", "kind": "Страница", "words": 2321, "kb": 133.8, "tlen": 70, "dlen": 165, "title": "Мультиметры MKR (МКР): сравнение MK-M4, M5, M6, M7 и осциллограф MK-02", "h2": 14, "img": 23, "noAlt": 9, "noDim": 17, "inb": 80, "schemas": ["BreadcrumbList", "Offer", "Organization", "SoftwareApplication"]}, {"slug": "/simvoly-na-ekrane-multimetra-0l-ncv-hfe/", "url": "https://mkr-tech.ru/simvoly-na-ekrane-multimetra-0l-ncv-hfe/", "kind": "Статья", "words": 1537, "kb": 89.2, "tlen": 63, "dlen": 138, "title": "Что означают символы на экране мультиметра: 0L, NCV, hFE, DC/AC", "h2": 9, "img": 8, "noAlt": 0, "noDim": 5, "inb": 6, "schemas": ["Article", "BreadcrumbList", "Organization"]}, {"slug": "/true-rms-i-lcr-v-multimetre-zachem-nuzhny/", "url": "https://mkr-tech.ru/true-rms-i-lcr-v-multimetre-zachem-nuzhny/", "kind": "Статья", "words": 1141, "kb": 85.8, "tlen": 64, "dlen": 143, "title": "Что такое True RMS и зачем в мультиметре ёмкость и индуктивность", "h2": 6, "img": 8, "noAlt": 0, "noDim": 5, "inb": 11, "schemas": ["Article", "BreadcrumbList", "Organization"]}, {"slug": "/zachem-nuzhen-oscillograf-multimetr-v-garazhe-i-masterskoy/", "url": "https://mkr-tech.ru/zachem-nuzhen-oscillograf-multimetr-v-garazhe-i-masterskoy/", "kind": "Статья", "words": 992, "kb": 80.6, "tlen": 65, "dlen": 148, "title": "Зачем нужен осциллограф-мультиметр: 5 задач в гараже и мастерской", "h2": 5, "img": 7, "noAlt": 0, "noDim": 5, "inb": 10, "schemas": ["Article", "BreadcrumbList", "Organization"]}], "fixes": [{"id": "nginx", "tab": "OpenResty / Nginx (.ZTK + CSP)", "filename": "05-openresty-nginx-config.conf", "target": "Конфиг vhost OpenResty / Nginx", "impact": "Критично — закрывает 33 ошибки обхода (.ZTK), CSP, COOP, Brotli и кэш", "code": "# ==============================================================================\n# ГОТОВЫЙ КОНФИГ OPENRESTY / NGINX ДЛЯ https://mkr-tech.ru/\n# Решает:\n#   1. Индексацию 11 бинарных прошивок .ZTK как HTML-страниц (отсутствовал Content-Type!)\n#   2. Слабый Content-Security-Policy (нет default-src / script-src / object-src)\n#   3. Неполный HSTS (без includeSubDomains) и отсутствие COOP\n#   4. Отсутствие Cache-Control на HTML, Brotli (br) и HTTP/2\n# ==============================================================================\n\n# 1. БИНАРНЫЕ ПРОШИВКИ .ZTK (КРИТИЧЕСКИЙ ФИКС #1)\n# Сейчас OpenResty отдаёт 11 файлов .ZTK без заголовка Content-Type,\n# из-за чего краулеры скачивают ~8 МБ прошивок и пытаются парсить их как HTML!\nlocation ~* \\.ztk$ {\n    default_type application/octet-stream;\n    add_header Content-Disposition \"attachment\" always;\n    add_header X-Robots-Tag \"noindex, nofollow\" always;\n    add_header X-Content-Type-Options \"nosniff\" always;\n    expires 30d;\n    add_header Cache-Control \"public, max-age=2592000\" always;\n}\n\n# Для APK тоже явно запретить индексацию бинарника:\nlocation ~* \\.apk$ {\n    add_header Content-Disposition \"attachment\" always;\n    add_header X-Robots-Tag \"noindex, nofollow\" always;\n    add_header X-Content-Type-Options \"nosniff\" always;\n    expires 30d;\n    add_header Cache-Control \"public, max-age=2592000\" always;\n}\n\n# 2. HTTP/2 + BROTLI + GZIP\n# В блоке server {} убедитесь, что включён HTTP/2:\n#   listen 443 ssl http2;\n#   listen [::]:443 ssl http2;\n# Если модуль ngx_brotli собран в OpenResty:\nbrotli on;\nbrotli_comp_level 5;\nbrotli_types text/plain text/css text/xml application/javascript application/json image/svg+xml application/xml;\n\n# 3. ЗАГОЛОВКИ БЕЗОПАСНОСТИ (CSP, HSTS, COOP)\n# ВНИМАНИЕ: Перед включением includeSubDomains проверьте, что ВСЕ поддомены\n# *.mkr-tech.ru поддерживают HTTPS (TO CONFIRM у владельца/админа).\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\nadd_header Cross-Origin-Opener-Policy \"same-origin-allow-popups\" always;\nadd_header X-Frame-Options \"SAMEORIGIN\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header Referrer-Policy \"strict-origin-when-cross-origin\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\n\n# УСИЛЕНИЕ CSP: сначала включите в режиме Report-Only на 3–7 дней, проверьте\n# консоль браузера (Яндекс.Метрика, чат-виджет, карты), затем переведите в\n# Content-Security-Policy (заменив текущий урезанный заголовок).\n# Примечание: WordPress-плагины используют inline-скрипты и стили; если внедрить\n# nonce на уровне PHP, 'unsafe-inline' можно убрать.\nadd_header Content-Security-Policy-Report-Only \"default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mc.yandex.ru https://*.yandex.ru; media-src 'self'; font-src 'self' data:; connect-src 'self' https://mc.yandex.ru wss://mc.yandex.ru; frame-src 'self' https://yandex.ru https://*.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests\" always;\n\n# 4. КЭШИРОВАНИЕ СТАТИКИ И HTML\nlocation ~* \\.(?:css|js|webp|avif|png|jpg|jpeg|svg|woff2|woff|ico|mp4)$ {\n    expires 1y;\n    add_header Cache-Control \"public, max-age=31536000, immutable\" always;\n    access_log off;\n}\n\n# Для анонимных HTML-страниц WordPress (вне /wp-admin/ и для гостей без wp-logged-in cookie):\n# add_header Cache-Control \"public, max-age=300, stale-while-revalidate=60\" always;\n# (Настраивайте только если на сервере нет персонализации HTML для гостей.)\n\n# 5. ПРОВЕРКА ВЕРСИИ PHP (CVE-2026-109618 / CVE-2026-109619 — info advisory)\n# Выполните на сервере по SSH:\n#   php -v\n# Убедитесь, что версия не ниже пропатченных веток:\n#   PHP 8.5.12+, 8.4.27+, 8.3.36+ или 8.2.35+.\n# После правки конфига проверьте синтаксис и перезагрузите OpenResty:\n#   openresty -t && systemctl reload openresty\n"}, {"id": "robots", "tab": "robots.txt + llms.txt", "filename": "01-robots-txt.txt", "target": "/robots.txt, /llms.txt и <head>", "impact": "Критично — чинит утечку Disallow по RFC 9309 для 9 ИИ-ботов", "code": "# ==============================================================================\n# ГОТОВЫЙ /robots.txt ДЛЯ https://mkr-tech.ru/\n# Исправлено по RFC 9309: именованные группы ИИ-ботов больше НЕ игнорируют\n# Disallow из User-agent: *, добавлен Claude-SearchBot, закрыты бинарные .ZTK\n# прошивки и служебные пути WordPress для ВСЕХ ботов.\n# ==============================================================================\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /wp-login.php\nDisallow: /?s=\nDisallow: /search/\nDisallow: /feed/\nDisallow: /comments/feed/\nDisallow: /trackback/\nDisallow: /*?replytocom=\nDisallow: /*.ZTK$\nDisallow: /*.ztk$\n\nUser-agent: Yandex\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /wp-login.php\nDisallow: /?s=\nDisallow: /search/\nDisallow: /feed/\nDisallow: /comments/feed/\nDisallow: /trackback/\nDisallow: /*?replytocom=\nDisallow: /*.ZTK$\nDisallow: /*.ztk$\nClean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&fbclid&gclid&etext /\n\n# ИИ-краулеры (осознанный доступ к фактам бренда и llms.txt).\n# ВАЖНО (RFC 9309): каждая именованная группа ПОЛНОСТЬЮ заменяет User-agent: *,\n# поэтому служебные Disallow ОБЯЗАНЫ повторяться внутри групп!\n# УТОЧНИТЬ У ВЛАДЕЛЬЦА (TO CONFIRM): оставлять ли разрешение для training-ботов\n# (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) или оставить только\n# search/user-ботов (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot).\n\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nUser-agent: YandexAdditional\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /wp-admin/\nDisallow: /wp-login.php\nDisallow: /?s=\nDisallow: /search/\nDisallow: /feed/\nDisallow: /comments/feed/\nDisallow: /trackback/\nDisallow: /*?replytocom=\nDisallow: /*.ZTK$\nDisallow: /*.ztk$\n\nSitemap: https://mkr-tech.ru/wp-sitemap.xml\n\n# ==============================================================================\n# ДОПОЛНИТЕЛЬНАЯ ПРАВКА ДЛЯ /llms.txt (строки 66–68, формат-гигиена llmstxt.org)\n# Замените голые URL на валидный Markdown [название](url):\n# ==============================================================================\n# - [Страница приложения MKR для Android](https://mkr-tech.ru/app/): установка из [RuStore](https://www.rustore.ru/catalog/app/ru.mkrtech.multimeter) или APK 12 МБ напрямую с сайта (подписаны одним ключом).\n# - [Политика конфиденциальности приложения](https://mkr-tech.ru/app-privacy/): без разрешений Android, без рекламы, аналитики и трекеров, работает офлайн.\n# - [Веб-версия интерактивной инструкции](https://mkr-tech.ru/kak-polzovatsya-multimetrom/): работает на iPhone и компьютере без установки приложения.\n#\n# И добавьте в <head> всех страниц ссылку для автообнаружения:\n# <link rel=\"llms\" href=\"https://mkr-tech.ru/llms.txt\">\n"}, {"id": "schema", "tab": "Schema JSON-LD (MK-M7 + Org)", "filename": "02-schema-jsonld-fixes.jsonld", "target": "Главная, /mk-m7/, /kak-polzovatsya-multimetrom/ и товары", "impact": "Критично — исправляет ошибки Product в Google Search Console", "code": "{\n  \"_comment\": \"ГОТОВЫЕ JSON-LD БЛОКИ ДЛЯ https://mkr-tech.ru/ (только проверенные факты с сайта; поля с TO CONFIRM подтвердить до публикации). Разместите каждый блок в своём <script type='application/ld+json'> на соответствующих страницах.\",\n  \"1_homepage_organization_and_website\": {\n    \"@context\": \"https://schema.org\",\n    \"@graph\": [\n      {\n        \"@type\": \"Organization\",\n        \"@id\": \"https://mkr-tech.ru/#organization\",\n        \"name\": \"MKR\",\n        \"legalName\": \"ИП Мокрецов Никита Вячеславович\",\n        \"alternateName\": [\"МКР\", \"МКР технологии\"],\n        \"url\": \"https://mkr-tech.ru/\",\n        \"logo\": {\n          \"@type\": \"ImageObject\",\n          \"@id\": \"https://mkr-tech.ru/#logo\",\n          \"url\": \"https://mkr-tech.ru/wp-content/plugins/mkr-router-home/assets/mkr-logo-white.svg\",\n          \"caption\": \"Логотип MKR\"\n        },\n        \"description\": \"Российский бренд инженерной техники: измельчители пищевых отходов FWD-1 и FWD-2, цифровые мультиметры True RMS MK-M4/M5/M6/M7, осциллограф-мультиметр MK-02 и автомобильные доводчики дверей MKR Drive.\",\n        \"foundingDate\": \"2023\",\n        \"email\": \"info@mkr-tech.ru\",\n        \"taxID\": \"632156450413\",\n        \"address\": {\n          \"@type\": \"PostalAddress\",\n          \"addressCountry\": \"RU\",\n          \"addressLocality\": \"Тольятти\",\n          \"streetAddress\": \"ул. 70 лет Октября, д. 56\"\n        },\n        \"areaServed\": {\n          \"@type\": \"Country\",\n          \"name\": \"Россия\"\n        },\n        \"contactPoint\": [\n          {\n            \"@type\": \"ContactPoint\",\n            \"contactType\": \"customer support\",\n            \"email\": \"info@mkr-tech.ru\",\n            \"url\": \"https://t.me/MKR_tg\",\n            \"availableLanguage\": [\"ru\"],\n            \"areaServed\": \"RU\"\n          }\n        ],\n        \"sameAs\": [\n          \"https://vk.com/mkr.tech\",\n          \"https://t.me/MKRtechnic\",\n          \"https://www.youtube.com/@MKR.technic\",\n          \"https://rutube.ru/channel/75190261\",\n          \"https://dzen.ru/id/691f3250962f3926dfe36676\",\n          \"https://pikabu.ru/@MKR.technic\",\n          \"https://www.wildberries.ru/seller/574064\",\n          \"https://www.wildberries.ru/seller/250176097\",\n          \"https://www.ozon.ru/seller/mkr/\",\n          \"https://market.yandex.ru/business--mkr-tekhnologii/65739877\",\n          \"https://www.avito.ru/brands/12c5443a2f37b3a1420f245d2c948c23/all\"\n        ]\n      },\n      {\n        \"@type\": \"WebSite\",\n        \"@id\": \"https://mkr-tech.ru/#website\",\n        \"url\": \"https://mkr-tech.ru/\",\n        \"name\": \"MKR\",\n        \"alternateName\": \"МКР\",\n        \"publisher\": {\n          \"@id\": \"https://mkr-tech.ru/#organization\"\n        },\n        \"inLanguage\": \"ru-RU\",\n        \"potentialAction\": {\n          \"@type\": \"SearchAction\",\n          \"target\": {\n            \"@type\": \"EntryPoint\",\n            \"urlTemplate\": \"https://mkr-tech.ru/?s={search_term_string}\"\n          },\n          \"query-input\": \"required name=search_term_string\"\n        }\n      }\n    ]\n  },\n  \"2_mk_m7_product_fix_preorder\": {\n    \"_note\": \"Исправляет критическую ошибку schema-product на /mk-m7/ (Product без offers/review/aggregateRating). УТОЧНИТЬ У ВЛАДЕЛЬЦА (TO CONFIRM): ориентировочную цену в RUB и дату старта продаж, либо переключить на InStock с URL карточки на WB/Ozon сразу после релиза.\",\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Product\",\n    \"@id\": \"https://mkr-tech.ru/mk-m7/#product\",\n    \"name\": \"Автоматический цифровой мультиметр MKR MK-M7\",\n    \"sku\": \"MK-M7\",\n    \"mpn\": \"MK-M7\",\n    \"brand\": {\n      \"@type\": \"Brand\",\n      \"name\": \"MKR\",\n      \"alternateName\": \"МКР\"\n    },\n    \"category\": \"Цифровые мультиметры\",\n    \"image\": [\n      \"https://mkr-tech.ru/wp-content/plugins/mkr-m7-landing/assets/img/gallery/g1-ekran.webp\",\n      \"https://mkr-tech.ru/wp-content/plugins/mkr-m7-landing/assets/img/gallery/g2-keys.webp\"\n    ],\n    \"description\": \"Автоматический смарт-мультиметр MKR MK-M7 с большим экраном 6000 отсчётов и дуговой шкалой: полный режим Auto без колеса, True RMS, встроенный аккумулятор 1200 мАч USB Type-C, NCV и контактный LIVE, термопара, жёсткий EVA-кейс на молнии. CAT III 600 В, гарантия 1 год.\",\n    \"url\": \"https://mkr-tech.ru/mk-m7/\",\n    \"offers\": {\n      \"@type\": \"Offer\",\n      \"url\": \"https://mkr-tech.ru/mk-m7/\",\n      \"priceCurrency\": \"RUB\",\n      \"price\": \"TO_CONFIRM_PRICE_RUB\",\n      \"availability\": \"https://schema.org/PreOrder\",\n      \"itemCondition\": \"https://schema.org/NewCondition\",\n      \"seller\": {\n        \"@id\": \"https://mkr-tech.ru/#organization\"\n      }\n    }\n  },\n  \"3_kak_polzovatsya_multimetrom_techarticle_fix\": {\n    \"_note\": \"Исправляет 2 ошибки на /kak-polzovatsya-multimetrom/: (1) убирает невалидные вложенные Product без image/offers и скрытые ratingValue из TechArticle.about, заменяя их чистыми ссылками Thing/@id; (2) синхронизирует dateModified с sitemap lastmod и добавляет image.\",\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"TechArticle\",\n    \"@id\": \"https://mkr-tech.ru/kak-polzovatsya-multimetrom/#article\",\n    \"headline\": \"Как пользоваться мультиметром: интерактивная инструкция MKR MK-M6, MK-M7, MK-M5 и MK-M4\",\n    \"description\": \"Интерактивное руководство по цифровым мультиметрам MKR MK-M6, MK-M7, MK-M5 и MK-M4: режимы и положения селектора каждой модели, подключение щупов, пределы и диапазоны, точность и типовые ошибки.\",\n    \"image\": \"https://mkr-tech.ru/wp-content/plugins/mkr-m6-instrukciya/assets/img/m6.webp\",\n    \"mainEntityOfPage\": {\n      \"@type\": \"WebPage\",\n      \"@id\": \"https://mkr-tech.ru/kak-polzovatsya-multimetrom/\"\n    },\n    \"inLanguage\": \"ru-RU\",\n    \"datePublished\": \"2026-07-29T07:01:08+00:00\",\n    \"dateModified\": \"2026-12-24T09:20:24+00:00\",\n    \"author\": {\n      \"@id\": \"https://mkr-tech.ru/#organization\"\n    },\n    \"publisher\": {\n      \"@id\": \"https://mkr-tech.ru/#organization\"\n    },\n    \"proficiencyLevel\": \"Beginner\",\n    \"about\": [\n      { \"@type\": \"Thing\", \"name\": \"Цифровой мультиметр MKR MK-M6\", \"url\": \"https://mkr-tech.ru/mk-m6/\" },\n      { \"@type\": \"Thing\", \"name\": \"Автоматический мультиметр MKR MK-M7\", \"url\": \"https://mkr-tech.ru/mk-m7/\" },\n      { \"@type\": \"Thing\", \"name\": \"Цифровой мультиметр MKR MK-M5\", \"url\": \"https://mkr-tech.ru/mk-m5/\" },\n      { \"@type\": \"Thing\", \"name\": \"Цифровой мультиметр MKR MK-M4\", \"url\": \"https://mkr-tech.ru/mk-m4/\" }\n    ]\n  },\n  \"4_offer_enrichment_snippet_for_existing_products\": {\n    \"_note\": \"Добавьте недостающие поля в блок offers на страницах /fwd-1/, /fwd-2/, /mk-02/, /mk-m4/, /mk-m5/, /mk-m6/ (плюс bestRating: '5' и целочисленный reviewCount на /mk-02/ и /mk-m6/).\",\n    \"itemCondition\": \"https://schema.org/NewCondition\",\n    \"priceValidUntil\": \"2027-06-30\",\n    \"seller\": {\n      \"@id\": \"https://mkr-tech.ru/#organization\"\n    },\n    \"hasMerchantReturnPolicy\": {\n      \"@type\": \"MerchantReturnPolicy\",\n      \"applicableCountry\": \"RU\",\n      \"returnPolicyCategory\": \"https://schema.org/MerchantReturnFiniteReturnWindow\",\n      \"merchantReturnDays\": 14,\n      \"returnMethod\": \"https://schema.org/ReturnByMail\"\n    }\n  }\n}\n"}, {"id": "homepage", "tab": "SEO-блок главной (+MKR Drive)", "filename": "03-homepage-seo-block.md", "target": "Плагин mkr-router-home (ниже первого экрана)", "impact": "Критично — увеличивает текст с 39 до ~380 слов, добавляет H2/таблицу и MKR Drive", "code": "# Готовый SEO/GEO-блок ниже первого экрана для главной страницы https://mkr-tech.ru/\n\n## Зачем нужен этот блок\nСейчас главная страница работает как визуальный сплит-роутер из двух карточек («Измельчители MKR ДОМ» и «Мультиметры MKR ПРОФИ»):\n- всего 39–45 видимых слов (критическая ошибка SEOmator `content-word-count` и `content-text-html-ratio` 2.5%);\n- ни одного подзаголовка `H2`/`H3`, ни одного списка и таблицы (критическая ошибка `geo-content-structure` 2/4);\n- заголовок `H1` скрыт/не виден на первом экране (`h1_visible: false`);\n- третье направление бренда — автомобильные доводчики дверей **MKR Drive** — заявлено в `<title>` и `<h1>`, но полностью отсутствует в визуальном герое!\n\nПредлагаемое решение сохраняет чистый дизайн первого экрана, но:\n1. Делает главный заголовок `H1` читаемым и компактным на первом экране (либо добавляет третью карточку / компактный бейдж **MKR Drive** в роутер).\n2. Ниже первого экрана (below the fold) добавляет инженерный обзор (~340 слов, `H2`/`H3`, сравнительная таблица, список защиты от подделок и перелинковка на ключевые гиды блога).\n\n---\n\n## Готовая структура контента (все факты сверены с сайтом и llms.txt)\n\n### H2: Три направления инженерной техники MKR\nРоссийский бренд MKR (МКР) основан инженером в Тольятти в 2023 году. Мы разрабатываем и тестируем технику для дома, мастерской и автомобиля со 100% входным контролем качества и прямой поддержкой от бренда. Средний рейтинг приборов на маркетплейсах — 4.9 на основе более 6 000 отзывов.\n\n- **MKR ДОМ — измельчители пищевых отходов (диспоузеры):** флагман [FWD-1](/fwd-1/) (560 Вт, 55 дБ, беспроводная кнопка HydroTap без батареек) и базовая модель [FWD-2](/fwd-2/) (560 Вт, 60 дБ, пневмокнопка AirTap). Гарантированный срок службы — 10 лет, гарантия 6 месяцев и оригинальные запчасти от бренда.\n- **MKR ПРОФИ — цифровые мультиметры True RMS и осциллографы:** базовый [MK-M4](/mk-m4/) с проверкой hFE, автодиапазонный [MK-M5](/mk-m5/) (проверен рядом с Fluke), флагман [MK-M6](/mk-m6/) с LCR (индуктивность до 60 Гн), смарт-автомат [MK-M7](/mk-m7/) с USB Type-C и 2-канальный осциллограф-мультиметр [MK-02](/mk-02/) (50 МГц, 25 000 отсчётов). Гарантия — 1 год.\n- **MKR DRIVE — автомобильные доводчики дверей:** комплекты [MKR Drive](/dovodchiki-dverey/) на 4 двери с подключением штатно на разъёмах без врезки в проводку и кодирования для Audi, Volkswagen, Skoda, BMW и MINI (7 комплектов, PDF-инструкции с фото, гарантия 1 год).\n\n### H2: Быстрое сравнение моделей MKR\n\n| Линейка | Модель | Ключевые характеристики | Гарантия и ресурс | Подробнее |\n|---|---|---|---|---|\n| Измельчители | MKR FWD-1 | 560 Вт, 55 дБ, беспроводная кнопка HydroTap, установка 15 мин | 10 лет срок службы / 6 мес. гарантия | [Карточка FWD-1](/fwd-1/) |\n| Измельчители | MKR FWD-2 | 560 Вт, 60 дБ, пневмокнопка AirTap, вес 5,25 кг | 10 лет срок службы / 6 мес. гарантия | [Карточка FWD-2](/fwd-2/) |\n| Мультиметры | MKR MK-M4 | True RMS, 2000 отсчётов, ручные пределы, NCV, hFE, термопара | 1 год гарантии | [Карточка MK-M4](/mk-m4/) |\n| Мультиметры | MKR MK-M5 | True RMS, 6000 отсчётов, автодиапазон, частота 10 МГц, ёмкость 100 мФ | 1 год гарантии | [Карточка MK-M5](/mk-m5/) |\n| Мультиметры | MKR MK-M6 | True RMS, 6000 отсчётов, LCR (до 60 Гн), щупы до −25 °C, CAT III 600 В | 1 год гарантии | [Карточка MK-M6](/mk-m6/) |\n| Мультиметры | MKR MK-M7 | Полный автомат без колеса, 6000 отсчётов, АКБ 1200 мАч Type-C, LIVE | 1 год гарантии | [Карточка MK-M7](/mk-m7/) |\n| Осциллографы | MKR MK-02 | 2 канала 50 МГц, 280 MSa/s, мультиметр 25 000 отсчётов, генератор | 1 год гарантии + прошивки | [Карточка MK-02](/mk-02/) |\n| Авто | MKR Drive | 7 комплектов на 4 двери (Audi, VW, Skoda, BMW, MINI), без врезки | 1 год гарантии | [Подбор по авто](/dovodchiki-dverey/) |\n\n### H2: Где купить оригинальную технику MKR и как отличить от клонов\nНа маркетплейсах встречаются карточки-клоны под брендом MKR. Официальная техника с прямой гарантией продаётся только в кабинетах бренда на Wildberries (российский и зарубежный официальные кабинеты — подробнее [почему у MKR два кабинета на WB](/pochemu-u-mkr-dva-kabineta-na-wildberries/)), Ozon, Яндекс Маркете и Авито, а оптовые партии мультиметров от 48 шт. с НДС и декларацией ЕАЭС — в разделе [Для бизнеса](/dlya-biznesa/).\n\n### H2: Интерактивные инструкции и полезные гиды\n- [Как пользоваться мультиметром](/kak-polzovatsya-multimetrom/) — живые тренажёры MK-M6, MK-M7, MK-M5 и MK-M4 и расшифровка режимов;\n- [Бесплатное приложение MKR для Android](/app/) — офлайн-инструкция без рекламы и разрешений в RuStore и APK;\n- [Как выбрать мультиметр и не пожалеть](/kak-vybrat-multimetr-gid/) — честный инженерный разбор;\n- [Тест MKR MK-M5 рядом с Fluke](/mkr-mk-m5-vs-fluke-test/) — сверка точности по диапазонам;\n- [О компании MKR](/o-kompanii/) · [Гарантия и поддержка](/garantiya/) · [Контакты в Тольятти](/kontakty/).\n"}, {"id": "meta", "tab": "Title & Description (18 URL)", "filename": "04-titles-and-descriptions.csv", "target": "SEO-поля WordPress (18 приоритетных страниц)", "impact": "Высокий — убирает обрезку Title до 121 симв. и обрывы «…» в 4 статьях", "code": "URL,Current_Title,Current_Title_Len,Proposed_Title,Proposed_Title_Len,Current_Description_Len,Proposed_Description,Proposed_Desc_Len,Notes\nhttps://mkr-tech.ru/,MKR (МКР) — официальный сайт: измельчители, мультиметры и доводчики,67,MKR (МКР) — измельчители, мультиметры и доводчики дверей,56,142,Официальный сайт MKR: измельчители FWD-1/2, мультиметры True RMS MK-M4–M7, осциллограф MK-02 и доводчики MKR Drive.,115,Сокращён Title до 56 симв. и Desc до ~840px (исключает обрезку 1036px)\nhttps://mkr-tech.ru/kak-vybrat-multimetr-gid/,Как выбрать мультиметр и не пожалеть: честный, расширенный и практичный гид для тех, кто выбирает инструмент с умом — MKR,121,Как выбрать мультиметр для дома и авто: честный гид | MKR,57,159,Как выбрать цифровой мультиметр: True RMS, автодиапазон, 6000 отсчётов, категория CAT III и частые ошибки при покупке.,118,Исправляет Title 121 симв. и обрезанный на полуслове Desc «где п…»\nhttps://mkr-tech.ru/izmelchitel-pishchevyh-othodov-neobhodimost/,Измельчитель пищевых отходов — не роскошь из сериалов, а реальная необходимость современной кухни — MKR,103,Измельчитель пищевых отходов на кухне: зачем нужен | MKR,56,158,Зачем нужен диспоузер под раковину: разбор мифов, экология, расход воды и как выбрать измельчитель пищевых отходов.,115,Исправляет Title 103 симв. и обрезанный Desc «не роскошь…»\nhttps://mkr-tech.ru/garantirovannyj-srok-sluzhby-10-let/,Гарантированный срок службы 10 лет: что изменилось в гарантии на измельчители MKR и почему — MKR,96,Срок службы 10 лет и гарантия на измельчители MKR,49,159,Как работает гарантированный срок службы 10 лет, гарантия 6 месяцев и поставка оригинальных запчастей на измельчители MKR.,122,Исправляет Title 96 симв. и обрезанный на полуслове Desc «объясняем, к…»\nhttps://mkr-tech.ru/mkr-mk-m5-vs-fluke-test/,Проверили возможности MKR MK-M5 рядом с Fluke: спокойный практический тест — MKR,80,Тест мультиметра MKR MK-M5 рядом с Fluke: сверка точности,57,159,Практический тест MKR MK-M5 в сравнении с Fluke: замеры напряжения, милливольт, сопротивления и тока без преувеличений.,119,Исправляет Title 80 симв. и обрезанный Desc «мы лучше —…»\nhttps://mkr-tech.ru/izmelchiteli/,Измельчители пищевых отходов MKR — диспоузер с гарантированным сроком службы 10 лет,83,Измельчители пищевых отходов MKR FWD-1 и FWD-2 — диспоузеры,59,149,Диспоузеры MKR FWD-1 (55 дБ, HydroTap) и FWD-2 (60 дБ, AirTap): 560 Вт, 7 кг/мин, установка за 15–25 мин, срок службы 10 лет.,125,Сокращён Title с 83 до 59 симв.\nhttps://mkr-tech.ru/mk-m7/,Автоматический мультиметр MK-M7 с большим экраном и Type-C — купить | MKR (МКР),79,Смарт-мультиметр MKR MK-M7: автомат, True RMS, Type-C,53,173,Автоматический мультиметр MKR MK-M7: 6000 отсчётов, True RMS, АКБ 1200 мАч Type-C, NCV, LIVE, жёсткий кейс и гарантия 1 год.,124,Сокращён Title (79->53) и Desc (173->124)\nhttps://mkr-tech.ru/mk-m5/,Мультиметр MK-M5 — True RMS, автодиапазон, проверен рядом с Fluke | MKR (МКР),77,Мультиметр MKR MK-M5: True RMS, автодиапазон, 6000 отсчётов,59,190,Цифровой мультиметр MKR MK-M5: True RMS, автодиапазон, 6000 отсчётов, NCV, термопара. Проверен рядом с Fluke. Гарантия 1 год.,125,Сокращён Title (77->59) и Desc (190->125)\nhttps://mkr-tech.ru/mk-02/,Осциллограф-мультиметр MK-02 — увидеть сигнал, а не только цифру | MKR (МКР),76,Осциллограф-мультиметр MKR MK-02: 2 канала 50 МГц, True RMS,59,222,MKR MK-02: 2-канальный осциллограф 50 МГц, мультиметр 25 000 отсчётов True RMS и генератор сигналов. Прошивки и гарантия 1 год.,127,Сокращён Title (76->59) и Desc (222->127)\nhttps://mkr-tech.ru/mk-m4/,Мультиметр MK-M4 для дома и авто — прозвонка, NCV, термопара | MKR (МКР),72,Мультиметр MKR MK-M4 для дома и авто: True RMS, NCV, hFE,56,177,Цифровой мультиметр MKR MK-M4: True RMS, 2000 отсчётов, прозвонка, NCV, hFE и термопара в комплекте. Гарантия 1 год.,116,Сокращён Title (72->56) и Desc (177->116)\nhttps://mkr-tech.ru/mk-m6/,Цифровой мультиметр MK-M6 с True RMS и прозвонкой — купить | MKR (МКР),70,Мультиметр MKR MK-M6: True RMS, LCR, 6000 отсчётов | MKR,56,201,Цифровой мультиметр MKR MK-M6: True RMS, индуктивность и ёмкость (LCR), CAT III 600 В, щупы до −25 °C, гарантия 1 год.,118,Сокращён Title (70->56) и Desc (201->118)\nhttps://mkr-tech.ru/kak-polzovatsya-multimetrom/,Как пользоваться мультиметром: расшифровка 0L, DC, Гц и куда вставить щупы,74,Как пользоваться мультиметром: интерактивная инструкция MKR,59,152,Интерактивная инструкция к мультиметрам MKR MK-M4/M5/M6/M7: куда вставить щупы, режимы DC/AC, 0L, прозвонка и PDF.,114,Сокращён Title (74->59) и Desc (152->114)\nhttps://mkr-tech.ru/nash-blog/,Блог MKR (МКР) — как пользоваться мультиметром и выбрать измельчитель отходов,77,Блог MKR — гиды по мультиметрам, осциллографам и диспоузерам,60,196,Инженерные статьи MKR: выбор и настройка мультиметра, тесты с Fluke, установка измельчителей и разбор кабинетов на WB.,118,Сокращён Title (77->60) и Desc (196->118)\nhttps://mkr-tech.ru/garantiya/,Гарантия и поддержка MKR (МКР) — сервис от бренда на весь срок службы,69,Гарантия и поддержка MKR — сервис и запчасти от бренда,54,225,Официальная гарантия MKR: 10 лет срока службы на диспоузеры (6 мес. гарантия), 1 год на мультиметры, запчасти и СДЭК.,117,Сокращён Title (69->54) и Desc (225->117)\nhttps://mkr-tech.ru/o-kompanii/,О компании MKR (МКР) — измерительные приборы и техника для дома,63,О компании MKR (МКР) — российский бренд инженерной техники,58,228,Бренд MKR основан инженером в Тольятти в 2023 году: 100% контроль качества, рейтинг 4.9 на маркетплейсах, сервис в РФ.,118,Сокращён Title (63->58) и Desc (228->118)\nhttps://mkr-tech.ru/pochemu-u-mkr-dva-kabineta-na-wildberries/,Два кабинета MKR (МКР) на Wildberries: где тот же прибор дешевле,64,Два кабинета MKR на Wildberries: в чём разница и где дешевле,60,197,Почему у MKR два официальных кабинета на Wildberries: та же гарантия и прибор по разной цене, сроки доставки и отзывы.,118,Сокращён Title (64->60) и Desc (197->118)\nhttps://mkr-tech.ru/app/,Приложение MKR для Android — интерактивная инструкция мультиметра,65,Приложение MKR для Android — инструкция мультиметра офлайн,58,173,Бесплатное приложение MKR для Android (RuStore и APK 12 МБ): живые тренажёры MK-M4/M5/M6 и PDF-инструкции без рекламы.,118,Сокращён Title (65->58) и Desc (173->118)\nhttps://mkr-tech.ru/dlya-biznesa/,Мультиметры MKR оптом от 48 шт. — безнал с НДС, КП за день | MKR (МКР),70,Мультиметры MKR оптом от 48 шт. с НДС и ЕАЭС | Для бизнеса,58,149,Оптовые поставки мультиметров MKR MK-M4/M5/M6 от 48 шт.: безнал с НДС, декларация ЕАЭС, склад в Тольятти, КП за 1 день.,119,Сокращён Title (70->58) и Desc (149->119)\n"}, {"id": "wp", "tab": "Правки WordPress (a11y + DOM)", "filename": "06-wordpress-a11y-cwv-fixes.md", "target": "Кастомные плагины mkr-* (чат, MAX, фото, видео, инструкция)", "impact": "Высокий — чинит 29/29 страниц по a11y, 51 alt, 34 видео и 516 КБ HTML", "code": "# Инструкция по точечным правкам WordPress-плагинов и шаблонов mkr-tech.ru\n\nВсе проблемы ниже подтверждены на живых HTML-страницах (29/29 страниц из sitemap + 5 ключевых шаблонов в Playwright Chromium).\n\n---\n\n## 1. Доступность (a11y) и HTML-валидация на ВСЕХ 29/29 страницах\n\n### 1.1. Поле ввода чата `<textarea id=\"mkr-chat-input\">` без `<label>`\nВ плагине чата (`mkr-chat` / глобальный виджет) добавьте скрытую для глаз, но читаемую скринридерами подпись и `aria-label`:\n\n```html\n<label for=\"mkr-chat-input\" class=\"screen-reader-text\">Ваш вопрос помощнику MKR<\/label>\n<textarea id=\"mkr-chat-input\" name=\"message\" aria-label=\"Ваш вопрос помощнику MKR\" placeholder=\"Напишите вопрос...\"><\/textarea>\n```\n*(Также переведите `<form id=\"mkr-chat-form\">` с дефолтного `method=\"get\"` на `method=\"post\"` или уберите неиспользуемую отправку через URL, чтобы убрать предупреждение `technical-form-get-method`.)*\n\n### 1.2. Пустой тег `<a aria-label=\"MAX\">` без `href` и `<a href=\"#\">Настройки cookies<\/a>` (29/29 страниц)\n- Сейчас в шапке/футере на всех 29 страницах выводится `<a aria-label=\"MAX\" class=\"mkr-social mkr-social--max\">...<\/a>` вообще без атрибута `href` (на странице `/kontakty/` честно указано «ссылку добавим позже»). Пока ссылки нет — либо **уберите иконку из шапки**, либо замените `<a>` на `<span class=\"mkr-social mkr-social--max\" aria-disabled=\"true\" title=\"MAX — скоро\">`.\n- Замените `<a href=\"#\" onclick=\"if(window.mkrCookieBanner){mkrCookieBanner.show();return false}\">Настройки cookies<\/a>` на семантическую кнопку:\n```html\n<button type=\"button\" class=\"mkr-cookie-settings-btn\" onclick=\"if(window.mkrCookieBanner){mkrCookieBanner.show();}\">Настройки cookies<\/button>\n```\n- Добавьте skip-link сразу после `<body>`:\n```html\n<a class=\"skip-link screen-reader-text\" href=\"#main\">Перейти к основному содержимому<\/a>\n```\n\n### 1.3. `aria-hidden` с фокусируемыми элементами и одинаковые анкоры\n- На `/kak-polzovatsya-multimetrom/`, `/nash-blog/` и статьях блога проверьте скрытые вкладки/модалки: если контейнер скрыт через `aria-hidden=\"true\"`, добавляйте ему атрибут `inert` (или `tabindex=\"-1\"` у ссылок/кнопок внутри).\n- Разведите одинаковый текст ссылок, ведущих на разные URL: например, у ссылки на чат техподдержки `t.me/MKR_tg` — `aria-label=\"Чат техподдержки MKR в Telegram\"`, у канала `t.me/MKRtechnic` — `aria-label=\"Официальный Telegram-канал MKR\"`.\n\n---\n\n## 2. Изображения (51 без alt, 223 без размеров) и видео (34 без субтитров)\n\n### 2.1. Пустой `<img src=\"\">` в лайтбоксах на `/mk-m4/`, `/mk-m5/`, `/mk-m6/`, `/mk-m7/`\nСейчас в HTML стоит `<img alt=\"\" class=\"m6-lb__img\" src=\"\"/>`. Пустой `src=\"\"` нарушает стандарт HTML и вызывает лишний запрос страницы в ряде браузеров.\n**Исправление:** уберите атрибут `src=\"\"` из исходного HTML (`<img alt=\"\" class=\"m6-lb__img\">`) и назначайте `img.src = url` в JS только при открытии лайтбокса.\n\n### 2.2. Пропущенные `alt` (51 шт.) и `width`/`height` (223 шт.)\n- Заполните осмысленный `alt` (или `alt=\"\"` для чисто декоративных иконок с `aria-hidden=\"true\"`) в плагинах:\n  - `mkr-profi-landing` (9 иконок без alt: `truerms.svg`, `lcr.svg`, `ncv.svg`, `auto.svg` и др.);\n  - `mkr-izmelchiteli-landing` (8 иконок без alt);\n  - `mkr-blog-skin` (6 превью видео без alt на `/nash-blog/` + 1 в `mkr-mk-m5-vs-fluke-test`);\n  - `mkr-fwd1-landing` (5) и `mkr-fwd2-landing` (5);\n  - `mkr-m6-instrukciya` (4) и `mkr-m4/m5/m6-landing` (по 3);\n  - `mkr-router-home` (`mkr-logo-white.svg` на главной).\n- Добавьте явные `width=\"...\" height=\"...\"` для всех 223 `<img>` (особенно в шапке и карточках товаров) и `srcset`/`sizes` для крупных баннеров.\n- Снимите `loading=\"lazy\"` с изображений первого экрана (2 выше линии сгиба по SEOmator `perf-lazy-above-fold`).\n\n### 2.3. 34 тега `<video>` без субтитров и с `preload=\"metadata\"`\nНа 6 страницах (`fwd-1`: 12, `fwd-2`: 8, `izmelchiteli`: 6, `profi`: 6, `dovodchiki-dverey`: 1, `mk-m6`: 1):\n1. Поставьте `preload=\"none\"` и обязательный `poster=\"...webp\"` на все 17 видео, у которых сейчас стоит `preload=\"metadata\"` (на `fwd-1` это сразу уберёт 5 прерываемых HTTP-запросов MP4 при старте страницы!).\n2. Добавьте субтитры WebVTT (`<track kind=\"captions\" srclang=\"ru\" label=\"Русские субтитры\" src=\"...vtt\">`) для голосовых обзоров и демо-роликов — это закрывает `a11y-video-captions` и повышает вовлечённость при просмотре без звука.\n\n### 2.4. Социальные превью `og:image` (1200×630)\nПодготовьте единые Open Graph-обложки формата **1200×630 (1.91:1)** вместо текущих `2.33:1` (главная, `/izmelchiteli/`), `2.16:1` (`/fwd-1/`) и квадратных `900×900` (`/mk-m4/`, `/mk-m5/`, `/mk-m6/`, `/mk-m7/`), а также добавьте `og:url` на `/privacy-policy/`, `/personal-data-consent/`, `/app-privacy/`.\n\n---\n\n## 3. Оптимизация веса HTML (516.5 КБ), DOM (4 734 узла) и LCP\n\n1. **`/kak-polzovatsya-multimetrom/` (516.5 КБ HTML, 4 734 DOM-узла):**\n   Сейчас в SSR-HTML одновременно выводятся все 4 полных интерактивных тренажёра (`MK-M6`, `MK-M7`, `MK-M5`, `MK-M4`, каждый ~55 КБ разметки).\n   **Решение:** рендерите в первичном HTML только активную модель по умолчанию (`MK-M6`) + полные текстовые таблицы режимов и FAQ (чтобы поисковики видели весь текст всех 4 моделей), а тяжёлый интерактивный DOM-симулятор для `MK-M7`/`MK-M5`/`MK-M4` монтируйте лениво при переключении вкладки (через `<template>` или JSON-конфиг). Это сократит HTML с 516 КБ до ~140 КБ и DOM с 4 734 до ~1 200 узлов!\n2. **Общий inline CSS (23.4 КБ на КАЖДОЙ из 29 страниц) и 5–7 внешних CSS:**\n   Вынесите общие стили шапки/футера/чата из `<style>` в один кэшируемый файл `mkr-global.min.css` с `?ver=...` и `Cache-Control: immutable`, а также объедините мелкие CSS-файлы плагинов (с 7 до 2–3).\n3. **Ускорение LCP (главная desktop 3.5s, продуктовые страницы):**\n   Замените CSS `background-image` на первом экране (`A.mkr-choice`, `SPAN.fwd1-hero__bg`, `SPAN.m6-hero__bg`, `SPAN.drv-hero__bg`) на реальный `<img fetchpriority=\"high\" decoding=\"async\" width=\"...\" height=\"...\">` либо добавьте `<link rel=\"preload\" as=\"image\" fetchpriority=\"high\" href=\"...\">` в `<head>`.\n4. **Инлайн-SVG 75.8 КБ на `/o-kompanii/`:**\n   Вынесите крупную декоративную карту/иллюстрацию в внешний кэшируемый `.svg` через `<img src=\"...\" loading=\"lazy\" width=\"...\" height=\"...\">`.\n5. **Ссылка на `llms.txt` в `<head>`:**\n   Добавьте в `wp_head`: `<link rel=\"llms\" href=\"https://mkr-tech.ru/llms.txt\">`.\n"}], "checklist": [["P1", "Настроить в OpenResty блок location ~* \\.ztk$ (application/octet-stream, attachment, X-Robots-Tag: noindex) + .apk", "Дни 1–2", "Hosting/DNS", "Критично"], ["P1", "Обновить /robots.txt по RFC 9309 (повторить Disallow в группах ИИ-ботов, добавить Claude-SearchBot, закрыть /*.ZTK$)", "Дни 1–2", "Hosting/DNS", "Критично"], ["P1", "Починить JSON-LD Product на /mk-m7/ (добавить Offer после подтверждения цены) и TechArticle.about на странице инструкции", "Дни 1–2", "Codebase/CMS", "Критично"], ["P1", "Устранить сквозные баги на 29/29 стр.: <label> для #mkr-chat-input, убрать пустой <a> MAX, <button> cookies, убрать <img src=''>", "Дни 1–2", "Codebase/CMS", "Критично"], ["P2", "Добавить на главную ниже 1-го экрана SEO/GEO-блок (~340 слов, H2/H3, таблица 8 моделей) и вывести MKR Drive + видимый H1", "Дни 3–7", "Codebase/CMS", "Критично"], ["P2", "Загрузить 18 оптимизированных пар Title (<=60) и Description (<=127, без «…») из 04-titles-and-descriptions.csv", "Дни 3–7", "Codebase/CMS", "Высокий"], ["P2", "Перелинковать 7 статей блога (сейчас 1–2 ссылки) с товарных карточек FWD-1/2, MK-M4..M6, /izmelchiteli/ и /profi/", "Дни 3–7", "Codebase/CMS", "Высокий"], ["P2", "Внедрить обогащённый Organization+WebSite JSON-LD (logo, address, contactPoint, SearchAction) и поля Offer + <link rel='llms'>", "Дни 3–7", "Codebase/CMS", "Средний"], ["P2", "Включить в OpenResty CSP Report-Only (→ Enforcing), COOP, Brotli, HTTP/2, Cache-Control, HSTS includeSubDomains + проверить php -v", "Дни 3–7", "Hosting/DNS", "Высокий"], ["P3", "Оптимизировать /kak-polzovatsya-multimetrom/ (516 КБ / 4 734 DOM → ~140 КБ / ~1 200 DOM) и вынести 23.4 КБ общего inline CSS", "Недели 2–3", "Codebase/CMS", "Высокий"], ["P3", "Ускорить LCP (hero <img fetchpriority='high'> / preload), поставить preload='none' + poster на 17 видео и добавить субтитры WebVTT", "Недели 2–3", "Codebase/CMS", "Средний"], ["P3", "Заполнить 51 alt, проставить 223 width/height, снять lazy с 1-го экрана, пересобрать og:image 1200×630 и добавить inert на скрытые вкладки", "Недели 2–3", "Codebase/CMS", "Средний"], ["P4", "Выпустить 2 сравнительных гайда (диспоузеры и True RMS мультиметры vs лидеры категорий), именное авторство Person + внешний посев и речек 28.01.2027", "Недели 3–6", "Editorial/GEO", "Средний"]], "decisions": [{"id": "D1", "title": "Цена и статус релиза новинки MKR MK-M7 для Product JSON-LD", "context": "Без поля offers на /mk-m7/ Google Search Console выдаёт критическую ошибку микроразметки товара.", "options": ["Указать ориентировочную цену и статус PreOrder уже сейчас", "Дождаться карточек на WB/Ozon и сразу поставить InStock + реальную цену", "Временно заменить Product на обычный WebPage до старта продаж"]}, {"id": "D2", "title": "Допуск training-ботов (GPTBot, ClaudeBot, Google-Extended) в /robots.txt", "context": "В текущем robots.txt (22.07.2026) training-боты открыты намеренно, чтобы вытеснять клоны на маркетплейсах. При фиксе RFC 9309 мы в любом случае закроем им /wp-admin/ и .ZTK.", "options": ["Оставить открытыми ВСЕ ИИ-боты (и search, и training) с защитой /wp-admin/", "Оставить только поисковых/пользовательских ИИ-ботов (OAI-SearchBot, Claude-SearchBot, PerplexityBot), а training закрыть"]}, {"id": "D3", "title": "Мессенджер MAX в шапке на всех 29 страницах", "context": "Сейчас тег <a aria-label='MAX'> не имеет href (29 ошибок валидации HTML и пустых ссылок).", "options": ["Временно убрать иконку MAX из шапки до появления реальной ссылки", "Вставить готовую публичную ссылку на канал/чат MAX", "Заменить <a> на некликабельный <span aria-disabled='true'> с подсказкой «скоро»"]}, {"id": "D4", "title": "Именное авторство (Person) в 10 статьях блога", "context": "Сейчас все статьи подписаны безличным Organization; реальный инженер-автор усиливает E-E-A-T и доверие в тестах вроде MK-M5 vs Fluke.", "options": ["Публиковать статьи от имени основателя (Никита Мокрецов, инженер MKR) с JSON-LD Person", "Создать страницу «Инженерная редакция MKR» с фото и методологией тестов", "Оставить авторство от имени бренда Organization"]}, {"id": "D5", "title": "Проверка поддоменов (*.mkr-tech.ru) и версии PHP на сервере", "context": "Перед включением HSTS includeSubDomains нужно убедиться, что нет HTTP-only поддоменов, а также проверить php -v по CVE-2026-109618 / CVE-2026-109619.", "options": ["Поддоменов без HTTPS нет — включаем includeSubDomains; php -v проверим при деплое", "Есть технические поддомены — пока оставляем HSTS без includeSubDomains"]}]};
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// Theme toggle (respects system prefers-color-scheme if user hasn't chosen yet)
+const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+const savedTheme = localStorage.getItem('mkr_audit_theme') || (sysDark ? 'dark' : 'light');
+document.documentElement.setAttribute('data-theme', savedTheme);
+function syncThemeBtn() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  $('#themeBtn').textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+}
+syncThemeBtn();
+$('#themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('mkr_audit_theme', next);
+  syncThemeBtn();
+});
+$('#printBtn').addEventListener('click', () => window.print());
+
+// Mobile sidebar
+function toggleMenu(open) {
+  $('#sidebar').classList.toggle('open', open);
+  $('#overlay').classList.toggle('open', open);
+}
+$('#menuBtn').addEventListener('click', () => toggleMenu(!$('#sidebar').classList.contains('open')));
+$('#overlay').addEventListener('click', () => toggleMenu(false));
+$$('.nav-link').forEach(a => a.addEventListener('click', () => {
+  $$('.nav-link').forEach(x => x.classList.remove('active'));
+  a.classList.add('active');
+  toggleMenu(false);
+}));
+
+// 1. Score Views
+function barColor(sc) {
+  if (sc >= 85) return '#15803D';
+  if (sc >= 75) return '#0B5FFF';
+  if (sc >= 65) return '#D97706';
+  return '#DC2626';
+}
+
+$('#scoreViewClaude').innerHTML = DATA.audit.categories.map(c => `
+  <div class="cat-row">
+    <div><span class="cat-name">${esc(c.name)}</span> <span class="cat-weight">(вес ${c.weight}%)</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${c.score}%;background:${barColor(c.score)}"></div></div>
+    <div class="cat-score">${c.score} / 100</div>
+    <div class="cat-note">${esc(c.what_works[0] || '')}</div>
+  </div>
+`).join('');
+
+$('#seomatorCatsBody').innerHTML = DATA.seomatorCats.map(([name, s43, s15, smob, f, w, note]) => `
+  <tr>
+    <td><strong>${esc(name)}</strong></td>
+    <td class="num"><span class="badge ${s43>=90?'b-good':s43>=80?'b-medium':'b-high'}">${s43}</span></td>
+    <td class="num">${s15}</td>
+    <td class="num">${smob}</td>
+    <td class="num">${f} / ${w}</td>
+    <td style="font-size:13px;color:var(--ink-secondary)">${esc(note)}</td>
+  </tr>
+`).join('');
+
+$$('[data-score-tab]').forEach(btn => btn.addEventListener('click', () => {
+  $$('[data-score-tab]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const isC = btn.dataset.scoreTab === 'claude';
+  $('#scoreViewClaude').style.display = isC ? 'flex' : 'none';
+  $('#scoreViewSeomator').style.display = isC ? 'none' : 'block';
+}));
+
+// 2. Findings
+const sevLabel = { critical: 'Критично', high: 'Высокий', medium: 'Средний', low: 'Низкий' };
+let curSev = 'all';
+function renderFindings() {
+  const q = ($('#findingSearch').value || '').trim().toLowerCase();
+  const list = DATA.findings.filter(f => {
+    if (curSev !== 'all' && f.sev !== curSev) return false;
+    if (!q) return true;
+    return (f.id + ' ' + f.cat + ' ' + f.title + ' ' + f.plain + ' ' + f.facts + ' ' + f.fix).toLowerCase().includes(q);
+  });
+  $('#findingCountBadge').textContent = `Показано: ${list.length} из ${DATA.findings.length}`;
+  $('#findingList').innerHTML = list.length ? list.map(f => `
+    <article class="finding-item">
+      <div class="finding-head">
+        <span class="finding-id">${esc(f.id)}</span>
+        <span class="badge b-${f.sev}">${sevLabel[f.sev]}</span>
+        <span class="badge b-low">${esc(f.cat)}</span>
+        <div class="finding-title">${esc(f.title)}</div>
+        <span class="finding-scope">${esc(f.scope)}</span>
+      </div>
+      <div class="finding-body">
+        <div class="f-col">
+          <h4>Простым языком (влияние на бизнес)</h4>
+          <p>${esc(f.plain)}</p>
+        </div>
+        <div class="f-col">
+          <h4>Первичные факты замеров</h4>
+          <p class="f-mono">${esc(f.facts)}</p>
+        </div>
+        <div class="f-col">
+          <h4>Что нужно сделать</h4>
+          <p>${esc(f.fix)}</p>
+        </div>
+        <div class="f-col">
+          <h4>Как проверить после внедрения</h4>
+          <p>${esc(f.verify)}</p>
+        </div>
+      </div>
+    </article>
+  `).join('') : '<div class="callout">По заданному фильтру находок нет. Сбросьте поиск или выберите «Все».</div>';
+}
+$$('[data-sev]').forEach(btn => btn.addEventListener('click', () => {
+  $$('[data-sev]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  curSev = btn.dataset.sev;
+  renderFindings();
+}));
+$('#findingSearch').addEventListener('input', renderFindings);
+renderFindings();
+
+// 3. CWV Table
+$('#cwvTableBody').innerHTML = DATA.cwv.map(r => {
+  const m = r.metrics || {};
+  const lcpCls = m.lcp_ms > 2500 ? 'b-high' : 'b-good';
+  const domCls = m.dom_nodes > 1500 ? 'b-critical' : m.dom_nodes > 800 ? 'b-high' : 'b-good';
+  const noteExtra = (r.failed_reqs && r.failed_reqs.length) ? ` · ${r.failed_reqs.length} прерванных MP4` : '';
+  return `
+    <tr>
+      <td class="url-cell">/${r.slug === 'home' ? '' : esc(r.slug) + '/'}</td>
+      <td>${r.device === 'desktop' ? 'Desktop 1440px' : 'Mobile 390px'}</td>
+      <td class="num">${m.ttfb_ms} мс</td>
+      <td class="num">${m.fcp_ms} мс</td>
+      <td class="num"><span class="badge ${lcpCls}">${(m.lcp_ms/1000).toFixed(2)} с</span></td>
+      <td class="num">${m.cls}</td>
+      <td class="num"><span class="badge ${domCls}">${m.dom_nodes}</span></td>
+      <td class="num">${m.resources_count} / ${m.resources_transfer_kb} КБ</td>
+      <td style="font-size:12.5px;color:var(--ink-secondary)"><code>${esc((m.lcp_el || '').slice(0, 48))}</code>${esc(noteExtra)}</td>
+    </tr>
+  `;
+}).join('');
+
+// 4. All 29 Pages Table
+let curPageFilter = 'all';
+function renderPages() {
+  const q = ($('#pageSearch').value || '').trim().toLowerCase();
+  const rows = DATA.pages.filter(p => {
+    if (curPageFilter === 'page' && p.kind !== 'Страница') return false;
+    if (curPageFilter === 'post' && p.kind !== 'Статья') return false;
+    if (curPageFilter === 'issues' && !(p.tlen > 60 || p.dlen > 155 || p.noAlt > 0 || p.kb > 150 || p.words < 300 || p.inb <= 2)) return false;
+    if (!q) return true;
+    return (p.slug + ' ' + p.title + ' ' + p.schemas.join(' ')).toLowerCase().includes(q);
+  });
+  $('#pagesTableBody').innerHTML = rows.map(p => `
+    <tr>
+      <td class="url-cell"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.slug)}</a></td>
+      <td><span class="badge ${p.kind==='Статья'?'b-medium':'b-low'}">${p.kind}</span></td>
+      <td class="num">${p.words < 300 ? '<span class="badge b-critical">'+p.words+'</span>' : p.words}</td>
+      <td class="num">${p.kb > 200 ? '<span class="badge b-critical">'+p.kb+'</span>' : p.kb > 130 ? '<span class="badge b-high">'+p.kb+'</span>' : p.kb}</td>
+      <td class="num">${p.tlen > 75 ? '<span class="badge b-critical">'+p.tlen+'</span>' : p.tlen > 60 ? '<span class="badge b-high">'+p.tlen+'</span>' : p.tlen}</td>
+      <td class="num">${p.dlen > 160 ? '<span class="badge b-high">'+p.dlen+'</span>' : p.dlen}</td>
+      <td class="num">${p.h2 === 0 ? '<span class="badge b-critical">0</span>' : p.h2}</td>
+      <td class="num">${p.img} (${p.noAlt>0?'<strong style="color:var(--crit)">'+p.noAlt+'</strong>':'0'} / ${p.noDim})</td>
+      <td class="num">${p.inb <= 2 ? '<span class="badge b-high">'+p.inb+'</span>' : p.inb}</td>
+      <td style="font-size:12px;font-family:var(--font-mono);color:var(--ink-secondary);min-width:165px">${esc(p.schemas.join(', '))}</td>
+    </tr>
+  `).join('');
+}
+$$('[data-page-filter]').forEach(btn => btn.addEventListener('click', () => {
+  $$('[data-page-filter]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  curPageFilter = btn.dataset.pageFilter;
+  renderPages();
+}));
+$('#pageSearch').addEventListener('input', renderPages);
+renderPages();
+
+// 6. GEO & Offsite
+$('#geoQueriesBody').innerHTML = DATA.audit.assistant_visibility.queries.map(q => `
+  <tr>
+    <td><strong>${esc(q.query)}</strong></td>
+    <td><span class="badge b-low">${esc(q.query_type)}</span></td>
+    <td><span class="badge ${q.appeared?'b-good':'b-critical'}">${q.appeared?'Да':'Нет'}</span></td>
+    <td><span class="badge ${q.domain_cited?'b-good':'b-critical'}">${q.domain_cited?'Да':'Нет'}</span></td>
+    <td style="font-size:13px;color:var(--ink-secondary)">${esc(q.sources_cited.join(', '))}${q.factual_errors && q.factual_errors !== 'None' ? ' — ' + esc(q.factual_errors) : ''}</td>
+  </tr>
+`).join('');
+
+const crawlerRows = [
+  ['Googlebot', 'Поиск', 'Разрешён (через *) — OK'],
+  ['OAI-SearchBot', 'AI-поиск', 'Именован — НЕТ Disallow (фикс RFC 9309)'],
+  ['ChatGPT-User', 'Запрос юзера', 'Именован — НЕТ Disallow (фикс RFC 9309)'],
+  ['Claude-SearchBot', 'AI-поиск', 'Не указан явно (добавить в Fix Kit)'],
+  ['Claude-User', 'Запрос юзера', 'Именован — НЕТ Disallow (фикс RFC 9309)'],
+  ['PerplexityBot', 'AI-поиск', 'Именован — НЕТ Disallow (фикс RFC 9309)'],
+  ['GPTBot / ClaudeBot', 'Обучение', 'Именованы — НЕТ Disallow (TO CONFIRM)'],
+  ['Google-Extended / Applebot-Ext', 'Контроль ИИ', 'Именованы — НЕТ Disallow (TO CONFIRM)'],
+];
+$('#crawlersBody').innerHTML = crawlerRows.map(([b, r, st]) => `
+  <tr>
+    <td><code>${esc(b)}</code></td>
+    <td>${esc(r)}</td>
+    <td style="font-size:12.5px">${st.includes('НЕТ') ? '<span class="badge b-high">'+esc(st)+'</span>' : esc(st)}</td>
+  </tr>
+`).join('');
+
+$('#offsiteBody').innerHTML = DATA.audit.offsite_entity.profiles.map(p => `
+  <tr>
+    <td><strong>${esc(p.platform)}</strong></td>
+    <td><span class="badge ${p.facts_status==='Aligned'?'b-good':'b-high'}">${p.facts_status==='Aligned'?'Синхронизирован':'Требует правки'}</span></td>
+    <td style="font-size:12.5px;color:var(--ink-secondary)">${esc(p.notes)}</td>
+  </tr>
+`).join('');
+
+// 7. Fix Kit Studio
+let activeFix = 0;
+function renderFixTabs() {
+  $('#fixTabs').innerHTML = DATA.fixes.map((f, i) => `
+    <button class="tab-btn ${i===activeFix?'active':''}" type="button" data-fix-idx="${i}">${esc(f.tab)}</button>
+  `).join('');
+  $$('[data-fix-idx]').forEach(b => b.addEventListener('click', () => {
+    activeFix = Number(b.dataset.fixIdx);
+    renderFixTabs();
+    renderFixCode();
+  }));
+}
+function renderFixCode() {
+  const f = DATA.fixes[activeFix];
+  $('#fixFileName').textContent = f.filename;
+  $('#fixTarget').textContent = f.target;
+  $('#fixImpact').textContent = f.impact;
+  $('#fixCode').textContent = f.code;
+}
+renderFixTabs();
+renderFixCode();
+
+$('#copyFixBtn').addEventListener('click', async () => {
+  const f = DATA.fixes[activeFix];
+  try {
+    await navigator.clipboard.writeText(f.code);
+    showToast('Скопировано: ' + f.filename);
+  } catch {
+    showToast('Не удалось скопировать — выделите текст вручную');
+  }
+});
+$('#dlFixBtn').addEventListener('click', () => {
+  const f = DATA.fixes[activeFix];
+  const blob = new Blob([f.code], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = f.filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Скачан файл: ' + f.filename);
+});
+
+// 8. Interactive Checklist
+const CHK_KEY = 'mkr_audit_checklist_v1';
+let chkState = JSON.parse(localStorage.getItem(CHK_KEY) || '{}');
+function renderChecklist() {
+  const total = DATA.checklist.length;
+  const doneCount = DATA.checklist.filter((_, i) => chkState[i]).length;
+  const pct = Math.round((doneCount / total) * 100);
+  $('#planPct').textContent = pct + '%';
+  $('#planFill').style.width = pct + '%';
+  $('#planCounter').textContent = `${doneCount} из ${total} выполнено`;
+  $('#navPlanCount').textContent = `${doneCount}/${total}`;
+
+  $('#checklistContainer').innerHTML = DATA.checklist.map(([phase, text, time, surf, prio], i) => `
+    <label class="chk-item ${chkState[i]?'done':''}">
+      <input type="checkbox" data-chk="${i}" ${chkState[i]?'checked':''}>
+      <div>
+        <div class="chk-text">${esc(text)}</div>
+        <div class="chk-meta">
+          <span class="badge ${prio==='Критично'?'b-critical':prio==='Высокий'?'b-high':'b-medium'}">${prio}</span>
+          <span>Фаза ${phase} · ${esc(time)}</span>
+          <span>${esc(surf)}</span>
+        </div>
+      </div>
+    </label>
+  `).join('');
+
+  $$('[data-chk]').forEach(cb => cb.addEventListener('change', () => {
+    chkState[cb.dataset.chk] = cb.checked;
+    localStorage.setItem(CHK_KEY, JSON.stringify(chkState));
+    renderChecklist();
+  }));
+}
+renderChecklist();
+
+$('#resetPlanBtn').addEventListener('click', () => {
+  chkState = {};
+  localStorage.removeItem(CHK_KEY);
+  renderChecklist();
+  showToast('Чеклист сброшен');
+});
+$('#copyPlanBtn').addEventListener('click', async () => {
+  const lines = DATA.checklist.map(([ph, txt, t], i) => `${chkState[i] ? '[x]' : '[ ]'} (${ph}, ${t}) ${txt}`);
+  try {
+    await navigator.clipboard.writeText('План SEO/GEO внедрения mkr-tech.ru:\n' + lines.join('\n'));
+    showToast('Статус задач скопирован в буфер');
+  } catch {}
+});
+
+// 9. Owner Decisions
+const DEC_KEY = 'mkr_audit_decisions_v1';
+let decState = JSON.parse(localStorage.getItem(DEC_KEY) || '{}');
+function renderDecisions() {
+  $('#decisionsContainer').innerHTML = DATA.decisions.map(d => {
+    const cur = decState[d.id] ?? 0;
+    return `
+      <div class="dec-card">
+        <div class="dec-title">${esc(d.id)}. ${esc(d.title)}</div>
+        <p class="dec-ctx">${esc(d.context)}</p>
+        <div class="dec-opts">
+          ${d.options.map((opt, idx) => `
+            <label class="dec-opt ${cur===idx?'selected':''}">
+              <input type="radio" name="dec_${d.id}" value="${idx}" ${cur===idx?'checked':''}>
+              <span>${esc(opt)}</span>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  DATA.decisions.forEach(d => {
+    $$(`input[name="dec_${d.id}"]`).forEach(r => r.addEventListener('change', () => {
+      decState[d.id] = Number(r.value);
+      localStorage.setItem(DEC_KEY, JSON.stringify(decState));
+      renderDecisions();
+    }));
+  });
+}
+renderDecisions();
+
+$('#copyDecBtn').addEventListener('click', async () => {
+  const lines = DATA.decisions.map(d => {
+    const idx = decState[d.id] ?? 0;
+    return `${d.id}. ${d.title}\n   Решение: ${d.options[idx]}`;
+  });
+  try {
+    await navigator.clipboard.writeText('Подтверждённые решения владельца для внедрения Fix Kit mkr-tech.ru:\n\n' + lines.join('\n\n'));
+    showToast('Решения владельца скопированы');
+  } catch {}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "_comment": "ГОТОВЫЕ JSON-LD БЛОКИ ДЛЯ https://mkr-tech.ru/ (только проверенные факты с сайта; поля с TO CONFIRM подтвердить до публикации). Разместите каждый блок в своём <script type='application/ld+json'> на соответствующих страницах.",
+  "1_homepage_organization_and_website": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://mkr-tech.ru/#organization",
+        "name": "MKR",
+        "legalName": "ИП Мокрецов Никита Вячеславович",
+        "alternateName": ["МКР", "МКР технологии"],
+        "url": "https://mkr-tech.ru/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://mkr-tech.ru/#logo",
+          "url": "https://mkr-tech.ru/wp-content/plugins/mkr-router-home/assets/mkr-logo-white.svg",
+          "caption": "Логотип MKR"
+        },
+        "description": "Российский бренд инженерной техники: измельчители пищевых отходов FWD-1 и FWD-2, цифровые мультиметры True RMS MK-M4/M5/M6/M7, осциллограф-мультиметр MK-02 и автомобильные доводчики дверей MKR Drive.",
+        "foundingDate": "2023",
+        "email": "info@mkr-tech.ru",
+        "taxID": "632156450413",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "RU",
+          "addressLocality": "Тольятти",
+          "streetAddress": "ул. 70 лет Октября, д. 56"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Россия"
+        },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "info@mkr-tech.ru",
+            "url": "https://t.me/MKR_tg",
+            "availableLanguage": ["ru"],
+            "areaServed": "RU"
+          }
+        ],
+        "sameAs": [
+          "https://vk.com/mkr.tech",
+          "https://t.me/MKRtechnic",
+          "https://www.youtube.com/@MKR.technic",
+          "https://rutube.ru/channel/75190261",
+          "https://dzen.ru/id/691f3250962f3926dfe36676",
+          "https://pikabu.ru/@MKR.technic",
+          "https://www.wildberries.ru/seller/574064",
+          "https://www.wildberries.ru/seller/250176097",
+          "https://www.ozon.ru/seller/mkr/",
+          "https://market.yandex.ru/business--mkr-tekhnologii/65739877",
+          "https://www.avito.ru/brands/12c5443a2f37b3a1420f245d2c948c23/all"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mkr-tech.ru/#website",
+        "url": "https://mkr-tech.ru/",
+        "name": "MKR",
+        "alternateName": "МКР",
+        "publisher": {
+          "@id": "https://mkr-tech.ru/#organization"
+        },
+        "inLanguage": "ru-RU",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://mkr-tech.ru/?s={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  },
+  "2_mk_m7_product_fix_preorder": {
+    "_note": "Исправляет критическую ошибку schema-product на /mk-m7/ (Product без offers/review/aggregateRating). УТОЧНИТЬ У ВЛАДЕЛЬЦА (TO CONFIRM): ориентировочную цену в RUB и дату старта продаж, либо переключить на InStock с URL карточки на WB/Ozon сразу после релиза.",
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": "https://mkr-tech.ru/mk-m7/#product",
+    "name": "Автоматический цифровой мультиметр MKR MK-M7",
+    "sku": "MK-M7",
+    "mpn": "MK-M7",
+    "brand": {
+      "@type": "Brand",
+      "name": "MKR",
+      "alternateName": "МКР"
+    },
+    "category": "Цифровые мультиметры",
+    "image": [
+      "https://mkr-tech.ru/wp-content/plugins/mkr-m7-landing/assets/img/gallery/g1-ekran.webp",
+      "https://mkr-tech.ru/wp-content/plugins/mkr-m7-landing/assets/img/gallery/g2-keys.webp"
+    ],
+    "description": "Автоматический смарт-мультиметр MKR MK-M7 с большим экраном 6000 отсчётов и дуговой шкалой: полный режим Auto без колеса, True RMS, встроенный аккумулятор 1200 мАч USB Type-C, NCV и контактный LIVE, термопара, жёсткий EVA-кейс на молнии. CAT III 600 В, гарантия 1 год.",
+    "url": "https://mkr-tech.ru/mk-m7/",
+    "offers": {
+      "@type": "Offer",
+      "url": "https://mkr-tech.ru/mk-m7/",
+      "priceCurrency": "RUB",
+      "price": "TO_CONFIRM_PRICE_RUB",
+      "availability": "https://schema.org/PreOrder",
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": {
+        "@id": "https://mkr-tech.ru/#organization"
+      }
+    }
+  },
+  "3_kak_polzovatsya_multimetrom_techarticle_fix": {
+    "_note": "Исправляет 2 ошибки на /kak-polzovatsya-multimetrom/: (1) убирает невалидные вложенные Product без image/offers и скрытые ratingValue из TechArticle.about, заменяя их чистыми ссылками Thing/@id; (2) синхронизирует dateModified с sitemap lastmod и добавляет image.",
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://mkr-tech.ru/kak-polzovatsya-multimetrom/#article",
+    "headline": "Как пользоваться мультиметром: интерактивная инструкция MKR MK-M6, MK-M7, MK-M5 и MK-M4",
+    "description": "Интерактивное руководство по цифровым мультиметрам MKR MK-M6, MK-M7, MK-M5 и MK-M4: режимы и положения селектора каждой модели, подключение щупов, пределы и диапазоны, точность и типовые ошибки.",
+    "image": "https://mkr-tech.ru/wp-content/plugins/mkr-m6-instrukciya/assets/img/m6.webp",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://mkr-tech.ru/kak-polzovatsya-multimetrom/"
+    },
+    "inLanguage": "ru-RU",
+    "datePublished": "2026-07-29T07:01:08+00:00",
+    "dateModified": "2026-12-24T09:20:24+00:00",
+    "author": {
+      "@id": "https://mkr-tech.ru/#organization"
+    },
+    "publisher": {
+      "@id": "https://mkr-tech.ru/#organization"
+    },
+    "proficiencyLevel": "Beginner",
+    "about": [
+      { "@type": "Thing", "name": "Цифровой мультиметр MKR MK-M6", "url": "https://mkr-tech.ru/mk-m6/" },
+      { "@type": "Thing", "name": "Автоматический мультиметр MKR MK-M7", "url": "https://mkr-tech.ru/mk-m7/" },
+      { "@type": "Thing", "name": "Цифровой мультиметр MKR MK-M5", "url": "https://mkr-tech.ru/mk-m5/" },
+      { "@type": "Thing", "name": "Цифровой мультиметр MKR MK-M4", "url": "https://mkr-tech.ru/mk-m4/" }
+    ]
+  },
+  "4_offer_enrichment_snippet_for_existing_products": {
+    "_note": "Добавьте недостающие поля в блок offers на страницах /fwd-1/, /fwd-2/, /mk-02/, /mk-m4/, /mk-m5/, /mk-m6/ (плюс bestRating: '5' и целочисленный reviewCount на /mk-02/ и /mk-m6/).",
+    "itemCondition": "https://schema.org/NewCondition",
+    "priceValidUntil": "2027-06-30",
+    "seller": {
+      "@id": "https://mkr-tech.ru/#organization"
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "RU",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 14,
+      "returnMethod": "https://schema.org/ReturnByMail"
+    }
+  }
+}

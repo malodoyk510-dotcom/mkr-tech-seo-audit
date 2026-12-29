@@ -1,0 +1,76 @@
+# ==============================================================================
+# ГОТОВЫЙ /robots.txt ДЛЯ https://mkr-tech.ru/
+# Исправлено по RFC 9309: именованные группы ИИ-ботов больше НЕ игнорируют
+# Disallow из User-agent: *, добавлен Claude-SearchBot, закрыты бинарные .ZTK
+# прошивки и служебные пути WordPress для ВСЕХ ботов.
+# ==============================================================================
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /wp-login.php
+Disallow: /?s=
+Disallow: /search/
+Disallow: /feed/
+Disallow: /comments/feed/
+Disallow: /trackback/
+Disallow: /*?replytocom=
+Disallow: /*.ZTK$
+Disallow: /*.ztk$
+
+User-agent: Yandex
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /wp-login.php
+Disallow: /?s=
+Disallow: /search/
+Disallow: /feed/
+Disallow: /comments/feed/
+Disallow: /trackback/
+Disallow: /*?replytocom=
+Disallow: /*.ZTK$
+Disallow: /*.ztk$
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&fbclid&gclid&etext /
+
+# ИИ-краулеры (осознанный доступ к фактам бренда и llms.txt).
+# ВАЖНО (RFC 9309): каждая именованная группа ПОЛНОСТЬЮ заменяет User-agent: *,
+# поэтому служебные Disallow ОБЯЗАНЫ повторяться внутри групп!
+# УТОЧНИТЬ У ВЛАДЕЛЬЦА (TO CONFIRM): оставлять ли разрешение для training-ботов
+# (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) или оставить только
+# search/user-ботов (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot).
+
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: YandexAdditional
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /?s=
+Disallow: /search/
+Disallow: /feed/
+Disallow: /comments/feed/
+Disallow: /trackback/
+Disallow: /*?replytocom=
+Disallow: /*.ZTK$
+Disallow: /*.ztk$
+
+Sitemap: https://mkr-tech.ru/wp-sitemap.xml
+
+# ==============================================================================
+# ДОПОЛНИТЕЛЬНАЯ ПРАВКА ДЛЯ /llms.txt (строки 66–68, формат-гигиена llmstxt.org)
+# Замените голые URL на валидный Markdown [название](url):
+# ==============================================================================
+# - [Страница приложения MKR для Android](https://mkr-tech.ru/app/): установка из [RuStore](https://www.rustore.ru/catalog/app/ru.mkrtech.multimeter) или APK 12 МБ напрямую с сайта (подписаны одним ключом).
+# - [Политика конфиденциальности приложения](https://mkr-tech.ru/app-privacy/): без разрешений Android, без рекламы, аналитики и трекеров, работает офлайн.
+# - [Веб-версия интерактивной инструкции](https://mkr-tech.ru/kak-polzovatsya-multimetrom/): работает на iPhone и компьютере без установки приложения.
+#
+# И добавьте в <head> всех страниц ссылку для автообнаружения:
+# <link rel="llms" href="https://mkr-tech.ru/llms.txt">
