@@ -702,11 +702,11 @@
   "fix_kit": {
     "fixes_dir": "fixes/",
     "unconfirmed_facts": [
-      "TO CONFIRM: Ориентировочная цена (RUB) и дата старта продаж мультиметра MKR MK-M7 для поля offers в Product JSON-LD (/mk-m7/).",
-      "TO CONFIRM: Политика допуска training-ботов (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) в /robots.txt — оставить открытыми или оставить только search/user-ботов.",
-      "TO CONFIRM: Отсутствие HTTP-only поддоменов *.mkr-tech.ru перед включением HSTS includeSubDomains.",
-      "TO CONFIRM: Готовность ссылки на мессенджер MAX (убрать пустой <a> до запуска) и готовность указывать именного автора (Person) в 10 статьях блога.",
-      "TO CONFIRM: Фактическая версия PHP на сервере OpenResty (выполнить php -v для сверки с CVE-2026-109618 / CVE-2026-109619)."
+      "CONFIRMED (30.12.2026) — MKR MK-M7: ожидание релиза (до выхода на WB/Ozon используется чистый WebPage без ошибки GSC, в день релиза включается Product InStock).",
+      "CONFIRMED (30.12.2026) — ИИ training-боты (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended): оставляем открытыми на / с обязательным Disallow для /wp-admin/, /?s=, /feed/ и /*.ZTK$ по RFC 9309.",
+      "CONFIRMED (30.12.2026) — Именное авторство в 10 статьях блога: публикуем основателя и инженера Никиту Мокрецова (Person JSON-LD + видимый блок автора).",
+      "TO CONFIRM (позже): Наличие HTTP-only поддоменов *.mkr-tech.ru перед включением HSTS includeSubDomains (пока активирован безопасный max-age=31536000) + проверка php -v по SSH (CVE-2026-109618 / CVE-2026-109619).",
+      "TO CONFIRM: Статус ссылки мессенджера MAX в шапке (временно убрать пустой <a> без href до запуска ссылки или вставить готовый URL)."
     ],
     "files": [
       {

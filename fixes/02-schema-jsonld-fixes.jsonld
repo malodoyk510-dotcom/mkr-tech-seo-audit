@@ -1,6 +1,6 @@
 {
-  "_comment": "ГОТОВЫЕ JSON-LD БЛОКИ ДЛЯ https://mkr-tech.ru/ (только проверенные факты с сайта; поля с TO CONFIRM подтвердить до публикации). Разместите каждый блок в своём <script type='application/ld+json'> на соответствующих страницах.",
-  "1_homepage_organization_and_website": {
+  "_comment": "ГОТОВЫЕ JSON-LD БЛОКИ ДЛЯ https://mkr-tech.ru/ (обновлено 30.12.2026 с учётом подтверждённых решений владельца: MK-M7 — ожидание релиза на WB/Ozon; автор статей блога — основатель и инженер Никита Мокрецов). Разместите каждый блок в своём <script type='application/ld+json'> на соответствующих страницах.",
+  "1_homepage_organization_founder_and_website": {
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -18,6 +18,9 @@
         },
         "description": "Российский бренд инженерной техники: измельчители пищевых отходов FWD-1 и FWD-2, цифровые мультиметры True RMS MK-M4/M5/M6/M7, осциллограф-мультиметр MK-02 и автомобильные доводчики дверей MKR Drive.",
         "foundingDate": "2023",
+        "founder": {
+          "@id": "https://mkr-tech.ru/#founder-nikita-mokretsov"
+        },
         "email": "info@mkr-tech.ru",
         "taxID": "632156450413",
         "address": {
@@ -55,6 +58,16 @@
         ]
       },
       {
+        "@type": "Person",
+        "@id": "https://mkr-tech.ru/#founder-nikita-mokretsov",
+        "name": "Никита Мокрецов",
+        "jobTitle": "Основатель и инженер бренда MKR",
+        "worksFor": {
+          "@id": "https://mkr-tech.ru/#organization"
+        },
+        "url": "https://mkr-tech.ru/o-kompanii/"
+      },
+      {
         "@type": "WebSite",
         "@id": "https://mkr-tech.ru/#website",
         "url": "https://mkr-tech.ru/",
@@ -75,8 +88,24 @@
       }
     ]
   },
-  "2_mk_m7_product_fix_preorder": {
-    "_note": "Исправляет критическую ошибку schema-product на /mk-m7/ (Product без offers/review/aggregateRating). УТОЧНИТЬ У ВЛАДЕЛЬЦА (TO CONFIRM): ориентировочную цену в RUB и дату старта продаж, либо переключить на InStock с URL карточки на WB/Ozon сразу после релиза.",
+  "2a_mk_m7_before_release_clean_webpage": {
+    "_note": "РЕШЕНИЕ ВЛАДЕЛЬЦА (30.12.2026): MK-M7 в ожидании релиза. До выхода карточек на WB/Ozon уберите неполный Product без offers со страницы /mk-m7/ и используйте чистый WebPage — это мгновенно уберёт ошибку Google Search Console. В день старта продаж замените на блок 2b ниже.",
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://mkr-tech.ru/mk-m7/#webpage",
+    "url": "https://mkr-tech.ru/mk-m7/",
+    "name": "Автоматический цифровой мультиметр MKR MK-M7 — новинка 2026",
+    "description": "Автоматический смарт-мультиметр MKR MK-M7 с большим экраном 6000 отсчётов и дуговой шкалой: полный режим Auto без колеса, True RMS, встроенный аккумулятор 1200 мАч USB Type-C, NCV и контактный LIVE, термопара, жёсткий EVA-кейс на молнии. CAT III 600 В, гарантия 1 год.",
+    "inLanguage": "ru-RU",
+    "isPartOf": {
+      "@id": "https://mkr-tech.ru/#website"
+    },
+    "publisher": {
+      "@id": "https://mkr-tech.ru/#organization"
+    }
+  },
+  "2b_mk_m7_on_release_day_product": {
+    "_note": "АКТИВИРОВАТЬ В ДЕНЬ РЕЛИЗА MK-M7 на Wildberries / Ozon: подставьте реальную цену и ссылку на официальную карточку.",
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": "https://mkr-tech.ru/mk-m7/#product",
@@ -97,18 +126,18 @@
     "url": "https://mkr-tech.ru/mk-m7/",
     "offers": {
       "@type": "Offer",
-      "url": "https://mkr-tech.ru/mk-m7/",
+      "url": "RELEASE_DAY_WILDBERRIES_OR_OZON_URL",
       "priceCurrency": "RUB",
-      "price": "TO_CONFIRM_PRICE_RUB",
-      "availability": "https://schema.org/PreOrder",
+      "price": "RELEASE_DAY_PRICE_RUB",
+      "availability": "https://schema.org/InStock",
       "itemCondition": "https://schema.org/NewCondition",
       "seller": {
         "@id": "https://mkr-tech.ru/#organization"
       }
     }
   },
-  "3_kak_polzovatsya_multimetrom_techarticle_fix": {
-    "_note": "Исправляет 2 ошибки на /kak-polzovatsya-multimetrom/: (1) убирает невалидные вложенные Product без image/offers и скрытые ratingValue из TechArticle.about, заменяя их чистыми ссылками Thing/@id; (2) синхронизирует dateModified с sitemap lastmod и добавляет image.",
+  "3_blog_article_and_techarticle_with_founder_author": {
+    "_note": "ПОДТВЕРЖДЕНО ВЛАДЕЛЬЦЕМ (30.12.2026): используем основателя и инженера Никиту Мокрецова в качестве именного автора (Person) во всех 10 статьях блога и в TechArticle на /kak-polzovatsya-multimetrom/. Одновременно убирает невалидные вложенные Product из TechArticle.about и синхронизирует dateModified.",
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "@id": "https://mkr-tech.ru/kak-polzovatsya-multimetrom/#article",
@@ -123,7 +152,11 @@
     "datePublished": "2026-07-29T07:01:08+00:00",
     "dateModified": "2026-12-24T09:20:24+00:00",
     "author": {
-      "@id": "https://mkr-tech.ru/#organization"
+      "@type": "Person",
+      "@id": "https://mkr-tech.ru/#founder-nikita-mokretsov",
+      "name": "Никита Мокрецов",
+      "jobTitle": "Основатель и инженер бренда MKR",
+      "url": "https://mkr-tech.ru/o-kompanii/"
     },
     "publisher": {
       "@id": "https://mkr-tech.ru/#organization"
@@ -136,7 +169,17 @@
       { "@type": "Thing", "name": "Цифровой мультиметр MKR MK-M4", "url": "https://mkr-tech.ru/mk-m4/" }
     ]
   },
-  "4_offer_enrichment_snippet_for_existing_products": {
+  "4_blog_posts_author_override_snippet": {
+    "_note": "Замените в JSON-LD всех 10 статей блога (mkr-blog-skin) поле author с Organization на этот блок Person:",
+    "author": {
+      "@type": "Person",
+      "@id": "https://mkr-tech.ru/#founder-nikita-mokretsov",
+      "name": "Никита Мокрецов",
+      "jobTitle": "Основатель и инженер бренда MKR",
+      "url": "https://mkr-tech.ru/o-kompanii/"
+    }
+  },
+  "5_offer_enrichment_snippet_for_existing_products": {
     "_note": "Добавьте недостающие поля в блок offers на страницах /fwd-1/, /fwd-2/, /mk-02/, /mk-m4/, /mk-m5/, /mk-m6/ (плюс bestRating: '5' и целочисленный reviewCount на /mk-02/ и /mk-m6/).",
     "itemCondition": "https://schema.org/NewCondition",
     "priceValidUntil": "2027-06-30",

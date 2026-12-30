@@ -32,12 +32,11 @@ Disallow: /*.ZTK$
 Disallow: /*.ztk$
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&fbclid&gclid&etext /
 
-# ИИ-краулеры (осознанный доступ к фактам бренда и llms.txt).
+# ИИ-краулеры (ПОДТВЕРЖДЕНО ВЛАДЕЛЬЦЕМ 30.12.2026: оставляем открытыми как
+# поисковые/пользовательские, так и training-боты, чтобы ассистенты и модели
+# опирались на факты с сайта и llms.txt против карточек-клонов на маркетплейсах).
 # ВАЖНО (RFC 9309): каждая именованная группа ПОЛНОСТЬЮ заменяет User-agent: *,
-# поэтому служебные Disallow ОБЯЗАНЫ повторяться внутри групп!
-# УТОЧНИТЬ У ВЛАДЕЛЬЦА (TO CONFIRM): оставлять ли разрешение для training-ботов
-# (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended) или оставить только
-# search/user-ботов (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot).
+# поэтому служебные Disallow ОБЯЗАНЫ повторяться внутри блока ИИ-ботов!
 
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User

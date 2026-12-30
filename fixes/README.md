@@ -1,42 +1,37 @@
-# Fix Kit для https://mkr-tech.ru/ — Чеклист внедрения и пункты «TO CONFIRM»
+# Fix Kit для https://mkr-tech.ru/ — Чеклист внедрения и статусы решений
 
-Все файлы в этой папке опираются исключительно на проверенные первичные факты, собранные с живого сайта `https://mkr-tech.ru/` (29.12.2026: полный обход SEOmator 43 URL, мобильный SEOmator, анализ всех 29/29 страниц из `wp-sitemap.xml`, живые замеры Playwright Chromium на 5 шаблонах desktop/mobile, проверка HTTP-заголовков, TLS, `robots.txt`, `llms.txt` и 6-запросный GEO-тест).
+Все файлы в этой папке опираются исключительно на проверенные первичные факты, собранные с живого сайта `https://mkr-tech.ru/` (29.12.2026) и обновлены **30.12.2026** с учётом подтверждённых решений владельца.
 
 ---
 
-## Состав Fix Kit
+## Состав Fix Kit (готов к внедрению)
 
-1. `01-robots-txt.txt` — исправленный `/robots.txt` по RFC 9309 (повторены `Disallow` в группах ИИ-ботов, добавлен `Claude-SearchBot`, закрыты `.ZTK`) + фикс 3 ссылок в `/llms.txt`.
-2. `02-schema-jsonld-fixes.jsonld` — расширенный `Organization` + `WebSite` (`SearchAction`), исправление критических ошибок `Product` на `/mk-m7/` и `TechArticle` на `/kak-polzovatsya-multimetrom/`, обогащение `Offer`.
+1. `01-robots-txt.txt` — исправленный `/robots.txt` по RFC 9309 (оставлены открытыми ВСЕ ИИ-боты, включая training, с защитой `/wp-admin/`, `/?s=`, `/feed/` и `/*.ZTK$`; добавлен `Claude-SearchBot`) + фикс 3 ссылок в `/llms.txt`.
+2. `02-schema-jsonld-fixes.jsonld` — расширенный `Organization` + `Person` (Никита Мокрецов) + `WebSite` (`SearchAction`), чистый `WebPage` для `/mk-m7/` до релиза + готовый `Product` (`InStock`) на день релиза, фикс `TechArticle` на `/kak-polzovatsya-multimetrom/`, блок автора `Person` для 10 статей блога и обогащение `Offer`.
 3. `03-homepage-seo-block.md` — готовый текстово-табличный блок ниже первого экрана главной (добавляет MKR Drive, ~340 слов, `H2`/`H3`, сравнительную таблицу и перелинковку на гиды).
 4. `04-titles-and-descriptions.csv` — 18 оптимизированных пар `Title` (≤60 симв.) и `Description` (114–127 симв., ≤920px, без обрывов `…`).
-5. `05-openresty-nginx-config.conf` — конфиг OpenResty/Nginx для `.ZTK`/`.apk`, CSP Report-Only, HSTS, COOP, Brotli, HTTP/2 и кэширования + команда проверки PHP CVE.
-6. `06-wordpress-a11y-cwv-fixes.md` — правки плагинов WordPress: чат-инпут `mkr-chat-input`, иконка MAX без `href`, кнопка cookies, пустой `src=""`, 51 `alt`, 223 `width/height`, 34 `<video>`, оптимизация 516 КБ HTML и 4 734 DOM на странице инструкции.
+5. `05-openresty-nginx-config.conf` — конфиг OpenResty/Nginx для `.ZTK`/`.apk`, CSP Report-Only, безопасный HSTS (пока без `includeSubDomains`), COOP, Brotli, HTTP/2 и кэширования + команда проверки PHP CVE.
+6. `06-wordpress-a11y-cwv-fixes.md` — правки плагинов WordPress: чат-инпут `mkr-chat-input`, иконка MAX без `href`, кнопка cookies, пустой `src=""`, 51 `alt`, 223 `width/height`, 34 `<video>`, оптимизация 516 КБ HTML и 4 734 DOM на инструкции + HTML-блок автора Никиты Мокрецова под статьями.
 
 ---
 
-## Пункты «TO CONFIRM» (подтвердить у владельца перед деплоем)
+## Статус решений владельца (обновлено 30.12.2026)
 
-Ниже перечислены 5 решений, которые нельзя принимать «вслепую» без подтверждения владельца:
+### Подтверждено владельцем (уже применено в Fix Kit):
+1. **Мультиметр `MKR MK-M7` — ожидание релиза:** до выхода карточек на WB/Ozon на `/mk-m7/` ставится чистый `WebPage` (блок `2a` — снимает ошибку GSC); в день старта продаж активируется `Product` с `InStock` и реальной ценой/ссылкой (блок `2b`).
+2. **ИИ training-боты (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`) — оставляем открытыми:** в `01-robots-txt.txt` все ИИ-боты разрешены на `/`, но с обязательным повторением всех `Disallow` (`/wp-admin/`, `/?s=`, `/feed/`, `/*.ZTK$`) по RFC 9309.
+3. **Авторство в 10 статьях блога — подтверждено:** публикуем имя основателя и инженера **Никиты Мокрецова** (`Person` JSON-LD в `02-schema-jsonld-fixes.jsonld` + видимый HTML-блок в `06-wordpress-a11y-cwv-fixes.md`).
 
-1. **Цена и статус предзаказа `MKR MK-M7` в `Product` JSON-LD (`02-schema-jsonld-fixes.jsonld`):**
-   Сейчас в `02-schema-jsonld-fixes.jsonld` стоит плейсхолдер `TO_CONFIRM_PRICE_RUB` со статусом `PreOrder`. Подтвердите ориентировочную цену в рублях (или дождитесь выхода карточек на WB/Ozon и сразу поставьте `InStock` + реальную цену и ссылку).
-2. **Политика обучения ИИ (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended` в `01-robots-txt.txt`):**
-   В текущем `robots.txt` от 22.07.2026 осознанно разрешены и поисковые ИИ-боты, и training-боты, чтобы защищаться от карточек-клонов на маркетплейсах. Подтвердите, оставляем ли разрешение для training-ботов или оставляем открытыми только search/user-ботов (`OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`).
-3. **Поддомены `*.mkr-tech.ru` перед включением `HSTS includeSubDomains` (`05-openresty-nginx-config.conf`):**
-   Перед добавлением `includeSubDomains` убедитесь, что на домене нет технических/тестовых поддоменов, работающих только по HTTP.
-4. **Статус мессенджера MAX и авторство статей блога:**
-   - Есть ли уже готовая публичная ссылка на канал/поддержку в MAX? Если нет — временно скрыть пустой `<a aria-label="MAX">` на всех 29 страницах.
-   - Готов ли основатель (Никита Мокрецов) или главный инженер публиковаться как именной автор `Person` в 10 статьях блога (сильный буст E-E-A-T и цитируемости)?
-5. **Версия PHP на сервере OpenResty:**
-   Выполните `php -v` по SSH и подтвердите, что PHP обновлён до пропатченных веток (`8.5.12+` / `8.4.27+` / `8.3.36+` / `8.2.35+`) в рамках advisory по CVE-2026-109618 / CVE-2026-109619.
+### Остаётся уточнить позже (TO CONFIRM):
+4. **Поддомены `*.mkr-tech.ru` (владелец сообщит позже):** в `05-openresty-nginx-config.conf` сейчас активирован безопасный `Strict-Transport-Security: max-age=31536000` (без `includeSubDomains`); после подтверждения поддоменов можно раскомментировать `includeSubDomains`. Также при деплое выполнить `php -v` по SSH (CVE-2026-109618 / CVE-2026-109619).
+5. **Иконка мессенджера MAX в шапке (29/29 страниц):** временно убрать пустой `<a aria-label="MAX">` без `href` до запуска ссылки или вставить готовую ссылку.
 
 ---
 
 ## Команды проверки после внедрения
 
 ```bash
-# 1. Проверить, что .ZTK отдаётся как бинарный файл с noindex (а не без Content-Type):
+# 1. Проверить, что .ZTK отдаётся как бинарный файл с noindex:
 curl -sI https://mkr-tech.ru/wp-content/plugins/mkr-profi-landing/assets/firmware/MKR-MK-O2-FW-V1.6.12.ZTK
 
 # 2. Проверить заголовки безопасности, Brotli и кэш:
